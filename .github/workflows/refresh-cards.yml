@@ -11,6 +11,17 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
+      # Keep the Supabase database awake: the free plan pauses a project after ~7 days
+      # with no activity. One small read each night counts as activity.
+      # The key below is the app's public (publishable) key — the same one in the app.
+      - name: Ping database (keep Supabase awake)
+        continue-on-error: true
+        run: |
+          code=$(curl -s -o /tmp/ping.txt -w '%{http_code}' \
+            -H "apikey: sb_publishable_NW0xhb1zRJ4DNj-zLc80xg_9AnJaZGK" \
+            "https://ebsgqefxokkgihfjrvvh.supabase.co/rest/v1/shared_lists?select=*&limit=1")
+          echo "Supabase answered: $code"; head -c 300 /tmp/ping.txt; echo
+          [ "$code" = "200" ]
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
