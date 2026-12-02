@@ -91,6 +91,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exprev{margin-top:12px}.exprev img{display:block;width:100%;max-height:340px;object-fit:contain;object-position:left top;border-radius:10px;border:1px solid var(--line);background:var(--sunk)}.exprev p{font-size:13px;margin:6px 0 0}
 .mono{font-family:var(--f-mono);font-size:.82em;letter-spacing:.01em}
 .muted{color:var(--muted)}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -2099,12 +2100,118 @@ function exportList(d, fmt){
   for (const r of rows) lines.push(line(r.q, r.c));
   return lines.join("\n");
 }
+/* ----- deck image: leader + every card with its ×N count, drawn into one picture ----- */
+const IMG_HEX = {Red:"#D1343A",Green:"#2A9358",Blue:"#2E6FBA",Purple:"#8646B5",Black:"#3A4047",Yellow:"#DDAA16"};
+function loadCardPic(id, suf){
+  return new Promise(res => {
+    if (IMG_OK === false) return res(null);
+    const im = new Image(); let done = false;
+    const end = v => { if (!done){ done = true; res(v); } };
+    im.crossOrigin = "anonymous"; im.referrerPolicy = "no-referrer";
+    im.onload = () => end(im.naturalWidth ? im : null); im.onerror = () => end(null);
+    setTimeout(() => end(null), 15000);
+    im.src = IMG_BASE + encodeURIComponent(id + (suf||"")) + "&for=image";   // own cache entry, asked for with CORS
+  });
+}
+async function makeDeckImage(d){
+  const L = d.leader && BY.get(d.leader), rows = deckRows(d);
+  const items = rows.map(r => ({c:r.c, art:r.art, q:r.q}));
+  const [lPic, ...pics] = await Promise.all([L ? loadCardPic(L.i, d.leaderArt||"") : null, ...items.map(it => loadCardPic(it.c.i, it.art))]);
+  try { await Promise.all([document.fonts.load('700 60px "Barlow Condensed"'), document.fonts.load('400 22px "Atkinson Hyperlegible"')]); } catch(e){}
+  const DISP = '"Barlow Condensed","Arial Narrow",Arial,sans-serif', BODY = '"Atkinson Hyperlegible",Arial,sans-serif';
+  const BG = "#E4D8C0", INK = "#2B2620", MUTED = "#6B6150", GOLD = "#E8BC2E";
+  const n = Math.max(items.length, 1), cols = Math.min(10, Math.max(5, Math.ceil(Math.sqrt(n * 1.7))));
+  const TW = 220, TH = Math.round(TW * 1.397), GAP = 18, PAD = 48, LW = 320, LH = Math.round(LW * 1.397);
+  const gridX = PAD + (L ? LW + 44 : 0), headH = 150, rowsN = Math.ceil(items.length / cols) || 1;
+  const W = gridX + cols * TW + (cols - 1) * GAP + PAD;
+  const leftH = L ? 34 + LH + 150 : 0, gridH = rowsN * TH + (rowsN - 1) * GAP + 16;
+  const H = PAD + headH + Math.max(leftH, gridH) + 70;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
+  x.fillStyle = BG; x.fillRect(0, 0, W, H);
+  // header
+  x.textBaseline = "alphabetic"; x.fillStyle = MUTED; x.font = `700 24px ${DISP}`;
+  x.fillText("BOUNTY BOARD", PAD, PAD + 22);
+  x.fillStyle = INK; x.font = `700 64px ${DISP}`;
+  let title = d.name || "Deck"; while (x.measureText(title).width > W - PAD * 2 && title.length > 4) title = title.slice(0, -2);
+  if (title !== (d.name || "Deck")) title = title.trimEnd() + "…";
+  x.fillText(title, PAD, PAD + 84);
+  const total = deckCount(d), sub = [L ? `${L.n} (${L.i})` : "No leader yet", L ? L.co.join(" / ") : "", `${total} cards + leader`].filter(Boolean).join("  ·  ");
+  x.fillStyle = MUTED; x.font = `400 24px ${BODY}`; x.fillText(sub, PAD, PAD + 124);
+  const card = (pic, c, X, Y, w, h) => {
+    x.save(); rr(X, Y, w, h, Math.round(w * .045)); x.clip();
+    if (pic){ x.drawImage(pic, X, Y, w, h); }
+    else {
+      const cs = c.co.length ? c.co : ["Black"];
+      x.fillStyle = IMG_HEX[cs[0]] || "#3A4047"; x.fillRect(X, Y, w, h);
+      if (cs[1]){ x.fillStyle = IMG_HEX[cs[1]]; x.beginPath(); x.moveTo(X + w, Y); x.lineTo(X + w, Y + h); x.lineTo(X + w * .35, Y + h); x.closePath(); x.fill(); }
+      x.fillStyle = "#fff"; x.font = `700 ${Math.round(w * .13)}px ${DISP}`;
+      const words = c.n.split(/\s+/), lines = []; let ln = "";
+      for (const wd of words){ const t = ln ? ln + " " + wd : wd; if (x.measureText(t).width > w - 24 && ln){ lines.push(ln); ln = wd; } else ln = t; }
+      if (ln) lines.push(ln);
+      lines.slice(0, 5).forEach((t, i) => x.fillText(t, X + 12, Y + h * .3 + i * w * .14));
+      x.font = `400 ${Math.round(w * .085)}px ${BODY}`; x.fillText(c.i, X + 12, Y + h - 16);
+    }
+    x.restore();
+    x.strokeStyle = "rgba(43,38,32,.25)"; x.lineWidth = 1.5; rr(X, Y, w, h, Math.round(w * .045)); x.stroke();
+  };
+  const top = PAD + headH;
+  // leader column
+  if (L){
+    x.fillStyle = MUTED; x.font = `700 22px ${DISP}`; x.fillText("LEADER", PAD, top + 18);
+    card(lPic, L, PAD, top + 34, LW, LH);
+    let y = top + 34 + LH + 44;
+    for (const cat of ["C","E","S"]){
+      const k = rows.filter(r => r.c.c === cat).reduce((a, r) => a + r.q, 0); if (!k) continue;
+      x.fillStyle = INK; x.font = `700 32px ${DISP}`; x.fillText(String(k), PAD, y);
+      const kw = x.measureText(String(k)).width;
+      x.fillStyle = MUTED; x.font = `400 24px ${BODY}`; x.fillText(`${CATNAME[cat]}${k === 1 ? "" : "s"}`, PAD + kw + 10, y);
+      y += 40;
+    }
+  }
+  // the deck
+  items.forEach((it, i) => {
+    const X = gridX + (i % cols) * (TW + GAP), Y = top + 16 + Math.floor(i / cols) * (TH + GAP);
+    card(pics[i], it.c, X, Y, TW, TH);
+    const t = "×" + it.q; x.font = `700 40px ${DISP}`;
+    const bw = Math.max(64, x.measureText(t).width + 30), bh = 54, bx = X + TW - bw + 6, by = Y + TH - bh + 6;
+    x.fillStyle = BG; rr(bx - 4, by - 4, bw + 8, bh + 8, (bh + 8) / 2); x.fill();
+    x.fillStyle = GOLD; rr(bx, by, bw, bh, bh / 2); x.fill();
+    x.fillStyle = "#231800"; x.textAlign = "center"; x.fillText(t, bx + bw / 2, by + 41); x.textAlign = "left";
+  });
+  if (!items.length){ x.fillStyle = MUTED; x.font = `400 28px ${BODY}`; x.fillText("No cards in this build yet.", gridX, top + 60); }
+  x.fillStyle = MUTED; x.font = `400 20px ${BODY}`; x.textAlign = "right";
+  x.fillText("Made with Bounty Board", W - PAD, H - 30); x.textAlign = "left";
+  const missing = [lPic, ...pics].filter((p, i) => !p && (i > 0 || L)).length;
+  const blob = await new Promise(res => cv.toBlob(res, "image/jpeg", 0.9));
+  return {blob, missing};
+}
+async function saveDeckImage(blob, name){
+  const fname = (name || "deck").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").slice(0, 60) + ".jpg";
+  const file = new File([blob], fname, {type: "image/jpeg"});
+  // Phones: the share sheet has "Save Image" (straight to Photos). Computers: a normal download.
+  if (matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({files:[file]})){
+    try { await navigator.share({files:[file], title: name || "Deck"}); return; }
+    catch(e){ if (e && e.name === "AbortError") return; }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast("Image saved to your downloads");
+}
 async function copyText(text, el){
   try{ await navigator.clipboard.writeText(text); toast("Copied"); }
   catch(e){ if (el){ const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } toast("Press Copy on your keyboard or menu"); }
 }
 function openImportExport(start){
   const d = deck(); let fmt = "egman", parsed = null, mode = start || "export";
+  const pic = {blob:null, url:"", missing:0, err:""};
+  if (d.leader || deckCount(d)){
+    makeDeckImage(d).then(r => { pic.blob = r.blob; pic.missing = r.missing; pic.url = URL.createObjectURL(r.blob); })
+      .catch(e => { pic.err = "Couldn't make the deck image. Try again in a moment."; })
+      .finally(() => { if (mode === "export" && $("#exPrev")) draw(); });
+  } else pic.err = "Add a leader or some cards to make a deck image.";
   const draw = () => {
     const sc = sheet(`
       <div class="shead"><h2 class="h2">Import / Export</h2><button class="btn sm x" id="ieClose">Close</button></div>
@@ -2115,7 +2222,8 @@ function openImportExport(start){
           <button class="chip" data-fmt="sim" aria-pressed="${fmt==="sim"}">OPTCGSim (4xOP01-016)</button>
           <button class="chip" data-fmt="ids" aria-pressed="${fmt==="ids"}">Numbers only (4 OP01-016)</button></div></div>
         <div class="out" id="exOut" tabindex="0">${esc(exportList(d, fmt)) || "This build is empty."}</div>
-        <div class="row" style="margin-top:10px"><button class="btn primary" id="exCopy">Copy deck list</button><span class="muted" style="font-size:13px">${deckCount(d)+(d.leader?1:0)} cards incl. leader. Image and PDF export come with hosting.</span></div>`
+        <div class="row" style="margin-top:10px"><button class="btn primary" id="exCopy">Copy deck list</button><button class="btn dark" id="exImg" ${pic.blob?"":"disabled"}>${pic.blob ? "Save image" : pic.err ? "Image unavailable" : "Making image…"}</button><span class="muted" style="font-size:13px">${deckCount(d)+(d.leader?1:0)} cards incl. leader.</span></div>
+        <div class="exprev" id="exPrev">${pic.url ? `<img src="${pic.url}" alt="Picture of this deck with card counts">${pic.missing ? `<p class="muted">${pic.missing} card picture${pic.missing>1?"s":""} couldn't load, so ${pic.missing>1?"they show":"it shows"} as a name tile.</p>` : ""}` : `<p class="muted">${pic.err ? esc(pic.err) : "Making a picture of the deck with card counts…"}</p>`}</div>`
       : `
         <p class="muted" style="margin:10px 0 6px;font-size:14px">Paste a list from OPTCGSim, Egman, Limitless or most deck sites. One card per line with a quantity and card number.</p>
         <textarea class="field" id="imText" placeholder="1 OP12-001 Silvers Rayleigh&#10;4 OP01-016 Nami&#10;4xOP03-008" autofocus></textarea>
@@ -2129,6 +2237,7 @@ function openImportExport(start){
       else if (t.dataset.mode){ mode = t.dataset.mode; draw(); }
       else if (t.dataset.fmt){ fmt = t.dataset.fmt; draw(); }
       else if (t.id === "exCopy") copyText(exportList(d, fmt), $("#exOut"));
+      else if (t.id === "exImg" && pic.blob) saveDeckImage(pic.blob, d.name);
       else if (t.id === "imCheck"){
         parsed = parseList($("#imText").value);
         const L = parsed.leader && BY.get(parsed.leader);
