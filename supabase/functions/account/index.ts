@@ -77,11 +77,14 @@ async function forgot(body: Record<string, unknown>) {
 async function requireAdmin(req: Request) {
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!token || token.startsWith("sb_")) return null;
-  const { data } = await db.auth.getUser(token);
-  const user = data?.user;
-  if (!user) return null;
-  const { data: row } = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
-  return row ? user : null;
+  // Ask Supabase Auth who this sign-in belongs to (it checks the token's signature and that it's still valid).
+  const r = await fetch(`${BASE}/auth/v1/user`, { headers: { apikey: ANON, Authorization: `Bearer ${token}` } });
+  if (!r.ok) { console.log("admin check: token rejected", r.status, (await r.text()).slice(0, 200)); return null; }
+  const user = await r.json().catch(() => null) as { id?: string } | null;
+  if (!user?.id) return null;
+  const { data: row, error } = await db.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (error) console.log("admin check: lookup failed", error.message);
+  return row ? { id: user.id } : null;
 }
 
 async function adminAction(action: string, body: Record<string, unknown>, req: Request) {
