@@ -68,8 +68,15 @@ html[data-photo] #v-lists,html[data-photo] #bHead,html[data-photo] #bBody,html[d
 .seg3 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .acdot{position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:5px;background:var(--ok);border:2px solid var(--surface)}
 .acdot.warn{background:var(--warn)}
-.fld input[type=email],.fld input[type=password]{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;color:var(--ink)}
-.fld input[type=email]:focus,.fld input[type=password]:focus{border-color:var(--ink);outline:none}
+.namechk{font-size:12.5px;color:var(--muted);min-height:1em}.namechk.ok{color:var(--ok)}.namechk.bad{color:var(--bad)}
+.namebox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px;background:var(--surface)}.namebox > p{font-size:13px;margin:2px 0 10px}
+.admrow{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.admhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;border:0;background:none;text-align:left;color:var(--ink)}
+.admwho small{display:block;color:var(--muted);font-size:12.5px;word-break:break-all}.admwhen{text-align:right;font-size:11.5px;white-space:nowrap}
+.admact{padding:4px 12px 12px;border-top:1px solid var(--line)}.admact .fld{grid-template-columns:minmax(0,1fr)}.admline{display:flex;gap:6px;align-items:center;min-width:0}.admline input{flex:1;min-width:0;width:0}.admline .btn{flex:none}
+.sharebox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13px}.sharebox p{margin:0 0 6px}.sharebox .out{max-height:none;font-size:12px;word-break:break-all;padding:8px 10px}
+.fld input[type=text],.fld input[type=email],.fld input[type=password]{height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px;color:var(--ink)}
+.fld input[type=text]:focus,.fld input[type=email]:focus,.fld input[type=password]:focus{border-color:var(--ink);outline:none}
 .authmsg{font-size:13.5px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--sunk)}
 .authmsg.bad{color:var(--bad)}
 .choice{display:grid;gap:8px;margin-top:6px}
@@ -1563,7 +1570,7 @@ function sheet(inner, label){
   L.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}"><div class="grab"></div><div class="gut">${inner}</div></div></div>`;
   const sc = $("#scrim");
   sc.addEventListener("click", e => { if (e.target === sc) closeSheet(); });
-  setTimeout(()=>{ const f = sc.querySelector("[autofocus]") || sc.querySelector(".x"); f && f.focus(); }, 30);
+  setTimeout(()=>{ if (sc.contains(document.activeElement)) return; const f = sc.querySelector("[autofocus]") || sc.querySelector(".x"); f && f.focus(); }, 30);
   return sc;
 }
 let onClose = null;
@@ -2784,7 +2791,8 @@ function renderLists(){
     body = `<div style="margin-top:12px">${buyListsHTML()}</div>`;
   } else if (listTab === "want"){
     body = `<p class="muted" style="font-size:13px;margin:12px 0">Cards you have your eye on, not tied to a build. Add them from any card's popup (Save to → Wish List). Any Buy List can include them too.</p>
-      ${S.want.length ? `<div class="out" id="wantTxt" style="max-height:120px">${esc(wantText())}</div><div class="row" style="margin:8px 0 12px"><button class="btn sm dark" data-wantcopy="1">Copy for friends</button></div>` : ""}
+      ${S.want.length ? `<div class="out" id="wantTxt" style="max-height:120px">${esc(wantText())}</div><div class="row" style="margin:8px 0 12px"><button class="btn sm dark" data-wantcopy="1">Copy for friends</button><button class="btn sm primary" data-wantshare="1">${myShare() ? "Share link" : "Make a share link"}</button></div>` : ""}
+      ${myShare() ? `<div class="sharebox"><p>Friends can open <b>${esc(myName ? myName + "'s" : "your")} Wish List</b> with this link, no account needed. It updates when your list changes.</p><div class="out mono" id="wantLink">${esc(shareURL(myShare().id))}</div><button class="linkbtn" data-wantstop="1">Stop sharing</button></div>` : ""}
       <div class="miniGrid grid" data-size="l">${S.want.map(k=>{ const v = vsplit(k), c = BY.get(v.id); return c?`<button class="tile" data-open="${v.id}" data-suf="${v.suf}">${faceHTML(c,v.suf)}</button>`:""; }).join("") || `<p class="muted" style="grid-column:1/-1">Empty. Open any card and tap Wish List.</p>`}</div>`;
   } else if (listTab === "coll"){
     const q = collQ.toLowerCase();
@@ -2826,6 +2834,8 @@ $("#v-lists").addEventListener("click", e => {
   if (t.dataset.wmode){ const [wid,m] = t.dataset.wmode.split("|"); S.wish.find(x=>x.id===wid).mode = m; save(); renderLists(); return; }
   if (t.dataset.wq){ const [wid,id,dlt] = t.dataset.wq.split("|"); const w = S.wish.find(x=>x.id===wid); w.items[id] = Math.max(0,(w.items[id]||0)+ +dlt); if (!w.items[id]) delete w.items[id]; save(); renderLists(); return; }
   if (t.dataset.wantcopy){ copyText(wantText(), $("#wantTxt")); return; }
+  if (t.dataset.wantshare){ shareWish(); return; }
+  if (t.dataset.wantstop){ stopWishShare(); return; }
   if (t.dataset.wwant){ const w = S.wish.find(x=>x.id===t.dataset.wwant); w.incWant = !w.incWant; save(); renderLists(); return; }
   if (t.dataset.wcopy){ const w = S.wish.find(x=>x.id===t.dataset.wcopy); copyText(wishText(w), null); return; }
   if (t.dataset.wren){ if (renameId === t.dataset.wren){ const w = S.wish.find(x=>x.id===renameId); const v = $("#wName").value.trim(); if (v) w.name = v; renameId = null; save(); } else renameId = t.dataset.wren; renderLists(); return; }
@@ -3190,7 +3200,7 @@ function show(tab){
   if (tab === "home") renderHomePage();
   window.scrollTo({top: scrollMem[tab] || 0});
 }
-addEventListener("hashchange", () => show(location.hash.slice(1)));
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h.startsWith("share=")) openShared(h.slice(6)); else show(h); });
 let wasWide = innerWidth >= 1024;
 addEventListener("resize", () => { const w = innerWidth >= 1024; if (w !== wasWide){ wasWide = w; setCtx(ctx); show(curTab); } });
 
@@ -3352,7 +3362,7 @@ async function push(){
     if (cur && syncMeta.at && cur.updated_at !== syncMeta.at && syncMeta.uid === sbUser.id){ return pull(); }   // another device saved first
     const {data, error} = await sb.from("user_state").upsert({user_id: sbUser.id, data: S}).select("updated_at").single();
     if (error) throw error;
-    syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: false, hash: stHash(S)}; saveMeta(); setSync("ok");
+    syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: false, hash: stHash(S), wsh: syncMeta.wsh}; saveMeta(); setSync("ok"); syncWishShare();
   } catch(e){ setSync("error"); clearTimeout(pushT); pushT = setTimeout(push, 20000); }
 }
 async function pull(){
@@ -3426,57 +3436,244 @@ function openSnaps(){
 function authErr(e){
   const m = (e && (e.message || e.error_description)) || "";
   if (/invalid login/i.test(m)) return "That email and password don't match. Check them, or tap “Forgot password”.";
-  if (/not confirmed/i.test(m)) return "Confirm your email first: open the link we sent you, then sign in. Link expired? Tap “Resend confirmation email”.";
+  if (/not confirmed/i.test(m)) return "Confirm your email first: open the link we sent you, then sign in.";
   if (/already registered/i.test(m)) return "There's already an account with that email. Sign in instead.";
+  if (/username_taken|database error saving new user/i.test(m)) return "That username was just taken. Try another.";
   if (/password.*(6|characters|weak)/i.test(m)) return "Use a password with at least 8 characters.";
   if (/rate|too many/i.test(m)) return "Too many tries. Wait a minute and try again.";
   if (/fetch|network/i.test(m)) return "Can't reach the server. Check your connection.";
   return m || "Something went wrong. Try again.";
 }
+/* ----- usernames: sign in with a username or email; friends see the username on shared lists ----- */
+const UNAME_RX = /^[A-Za-z0-9_]{3,20}$/;
+let myName = null, isAdmin = false, profileLoaded = false, askedName = false;
+let acMode = "in", acDraft = {}, acNameEdit = false, acPwEdit = false, acLast = ["", false];
+async function loadProfile(){
+  if (!sb || !sbUser){ myName = null; isAdmin = false; profileLoaded = false; return; }
+  try {
+    const [p, a] = await Promise.all([
+      sb.from("profiles").select("username").eq("user_id", sbUser.id).maybeSingle(),
+      sb.from("admins").select("user_id").eq("user_id", sbUser.id).maybeSingle()]);
+    if (p.error) return;
+    myName = p.data ? p.data.username : null; isAdmin = !!(a.data); profileLoaded = true;
+    if ($("#acMark")) openAccount(acLast[0], acLast[1]);
+    else if (!myName && !askedName && !$("#layer").innerHTML.trim()){ askedName = true; openAccount("Pick a username. Friends see it on lists you share, and you can sign in with it."); }
+    renderLists(); syncWishShare();
+  } catch(e){}
+}
+async function nameFree(n){ if (!UNAME_RX.test(n)) return false; try { const {data, error} = await sb.rpc("username_available", {name: n}); return error ? null : !!data; } catch(e){ return null; } }
+function wireNameCheck(sc){
+  const inp = $("#acUser", sc), out = $("#acUserMsg", sc); if (!inp || !out) return; let tm = null;
+  const set = (txt, cls) => { out.textContent = txt; out.className = "namechk" + (cls ? " " + cls : ""); };
+  inp.addEventListener("input", () => { clearTimeout(tm); const n = inp.value.trim();
+    if (!n) return set("");
+    if (!UNAME_RX.test(n)) return set("3–20 letters, numbers or _ (no spaces)", "bad");
+    if (myName && n.toLowerCase() === myName.toLowerCase()) return set(n === myName ? "That's your username now" : "✓ Available", n === myName ? "" : "ok");
+    set("Checking…");
+    tm = setTimeout(async () => { const ok = await nameFree(n); if (inp.value.trim() !== n) return;
+      ok === null ? set("") : ok ? set("✓ Available", "ok") : set("Taken. Try another.", "bad"); }, 350); });
+}
+async function saveName(n){
+  if (!UNAME_RX.test(n)) throw new Error("Usernames are 3–20 letters, numbers or _ (no spaces).");
+  if (!(myName && n.toLowerCase() === myName.toLowerCase())){ const ok = await nameFree(n); if (ok === false) throw new Error(`“${n}” is taken. Try another.`); }
+  const {error} = await sb.from("profiles").upsert({user_id: sbUser.id, username: n, updated_at: new Date().toISOString()});
+  if (error) throw new Error(/duplicate|unique/i.test(error.message) ? `“${n}” is taken. Try another.` : "Couldn't save your username. Try again.");
+  myName = n; syncMeta.wsh = null; saveMeta(); syncWishShare(); renderLists();
+}
+// The "account" server function: username sign-in, forgot password, admin tools.
+async function callAccount(body){
+  const h = {"Content-Type": "application/json", apikey: SB_KEY};
+  if (sbUser){ try { const {data} = await sb.auth.getSession(); if (data.session) h.Authorization = "Bearer " + data.session.access_token; } catch(e){} }
+  let r; try { r = await fetch(SB_URL + "/functions/v1/account", {method: "POST", headers: h, body: JSON.stringify(body)}); }
+  catch(e){ throw new Error("Can't reach the server. Check your connection."); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error || "Something went wrong. Try again.");
+  return j;
+}
 function openAccount(msg, bad){
+  acLast = [msg || "", !!bad];
   if (!sb){ sheet(`<div class="ebhead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">ACCOUNT</span><b>Sign in</b></span><button class="btn primary" data-ac="done">Done</button></div>
       <p class="authmsg">Sign-in works in the installed app. This preview can't reach the server, so your decks are saved on this device only.</p>
       <button class="linkbtn" data-ac="snaps">Earlier saves on this device</button>`, "Account").addEventListener("click", e => { if (e.target.closest("[data-ac=done]")) closeSheet(); if (e.target.closest("[data-ac=snaps]")) openSnaps(); }); return; }
   const when = syncMeta.at ? new Date(syncMeta.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"}) : "";
   const status = sbState === "error" ? `<span style="color:var(--warn)">Couldn't reach the server. Your changes are safe on this device and will sync when you're back online.</span>` : syncMeta.dirty ? "Saving…" : when ? `Synced · ${when}` : "Syncing…";
-  const body = recovering ? `<label class="fld"><span>New password</span><input type="password" id="acPw" autocomplete="new-password" minlength="8" autofocus></label>
-      <button class="btn primary" data-ac="setpw" style="width:100%;justify-content:center;height:46px">Save new password</button>`
-    : sbUser ? `<p style="margin:0 0 4px">Signed in as <b>${esc(sbUser.email)}</b></p><p class="muted" style="margin:0 0 16px;font-size:13.5px">${status}</p>
-      <div class="row" style="gap:8px"><button class="btn" data-ac="sync">Sync now</button><button class="btn" data-ac="out">Sign out</button></div>
+  const dv = k => esc(acDraft[k] || "");
+  const BIG = `style="width:100%;justify-content:center;height:46px"`;
+  const nameBox = (title, note, cancel) => `<div class="namebox"><b>${title}</b><p class="muted">${note}</p>
+      <label class="fld"><span>Username</span><input type="text" id="acUser" value="${dv("user") || esc(myName || "")}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" autofocus><small id="acUserMsg" class="namechk"></small></label>
+      <div class="row" style="gap:8px"><button class="btn primary" data-ac="saveName">Save username</button>${cancel ? `<button class="btn" data-ac="nameCancel">Cancel</button>` : ""}</div></div>`;
+  let body;
+  if (recovering) body = `<label class="fld"><span>New password</span><input type="password" id="acPw" autocomplete="new-password" minlength="8" autofocus></label>
+      <button class="btn primary" data-ac="setpw" ${BIG}>Save new password</button>`;
+  else if (sbUser) body = `${profileLoaded && !myName ? nameBox("Pick a username", "Friends see it on lists you share, and you can sign in with it instead of your email.", false) : ""}
+      <p style="margin:0 0 2px">Signed in as <b>${esc(myName || sbUser.email)}</b></p>
+      ${myName ? `<p class="muted" style="margin:0 0 2px;font-size:13px">${esc(sbUser.email)}</p>` : ""}
+      <p class="muted" style="margin:0 0 16px;font-size:13.5px">${status}</p>
+      <div class="row" style="gap:8px"><button class="btn" data-ac="sync">Sync now</button><button class="btn" data-ac="out">Sign out</button>${isAdmin ? `<button class="btn dark" data-ac="admin">Admin</button>` : ""}</div>
+      ${acNameEdit && myName ? nameBox("Change username", "Your decks and share links stay the same. Your old username becomes free for others.", true) : ""}
+      ${acPwEdit ? `<div class="namebox"><b>Change password</b><label class="fld"><span>New password</span><input type="password" id="acPw" autocomplete="new-password" minlength="8" autofocus><small class="muted">At least 8 characters.</small></label>
+        <div class="row" style="gap:8px"><button class="btn primary" data-ac="setpw">Save password</button><button class="btn" data-ac="pwCancel">Cancel</button></div></div>` : ""}
+      <div class="row" style="gap:16px;margin-top:14px">${myName && !acNameEdit ? `<button class="linkbtn" data-ac="nameEdit">Change username</button>` : ""}${!acPwEdit ? `<button class="linkbtn" data-ac="pwEdit">Change password</button>` : ""}</div>
       <p class="muted" style="font-size:12.5px;margin:16px 0 0">Builds, collection, Buy Lists, Treasure Box, pools and settings sync to your account. Your own background photos stay on each device.</p>
-      <button class="linkbtn" data-ac="snaps" style="margin-top:12px">Earlier saves on this device</button>`
-    : `<p class="muted" style="margin:0 0 14px;font-size:14px">Sign in to keep your decks safe and the same on all your devices.</p>
-      <label class="fld"><span>Email</span><input type="email" id="acEmail" autocomplete="email" inputmode="email" autofocus></label>
+      <button class="linkbtn" data-ac="snaps" style="margin-top:12px">Earlier saves on this device</button>`;
+  else if (acMode === "up") body = `<p class="muted" style="margin:0 0 14px;font-size:14px">Make an account to keep your decks safe and the same on all your devices.</p>
+      <label class="fld"><span>Username</span><input type="text" id="acUser" value="${dv("user")}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" autofocus><small id="acUserMsg" class="namechk">3–20 letters, numbers or _. Friends see this.</small></label>
+      <label class="fld"><span>Email</span><input type="email" id="acEmail" value="${dv("email")}" autocomplete="email" inputmode="email"><small class="muted">For password resets. Friends never see it.</small></label>
+      <label class="fld"><span>Password</span><input type="password" id="acPw" autocomplete="new-password"><small class="muted">At least 8 characters.</small></label>
+      <button class="btn primary" data-ac="up" ${BIG}>Create account</button>
+      <div class="row" style="margin-top:14px"><button class="linkbtn" data-ac="toIn">Have an account? Sign in</button></div>`;
+  else body = `<p class="muted" style="margin:0 0 14px;font-size:14px">Sign in to keep your decks safe and the same on all your devices.</p>
+      <label class="fld"><span>Username or email</span><input type="text" id="acLogin" value="${dv("login")}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus></label>
       <label class="fld"><span>Password</span><input type="password" id="acPw" autocomplete="current-password"></label>
-      <div class="row" style="gap:8px"><button class="btn primary" data-ac="in" style="flex:1;justify-content:center;height:46px">Sign in</button><button class="btn" data-ac="up" style="flex:1;justify-content:center;height:46px">Create account</button></div>
-      <div class="row" style="gap:16px;margin-top:14px"><button class="linkbtn" data-ac="forgot">Forgot password?</button><button class="linkbtn" data-ac="resend">Resend confirmation email</button></div>
+      <button class="btn primary" data-ac="in" ${BIG}>Sign in</button>
+      <div class="row" style="gap:16px;margin-top:14px"><button class="linkbtn" data-ac="forgot">Forgot password?</button><button class="linkbtn" data-ac="toUp">New here? Create an account</button></div>
       <button class="linkbtn" data-ac="snaps" style="margin-top:14px">Earlier saves on this device</button>`;
-  const sc = sheet(`<div class="ebhead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">BOUNTY BOARD</span><b>${recovering ? "New password" : sbUser ? "Account" : "Sign in"}</b></span><button class="btn" data-ac="done">Close</button></div>
+  const title = recovering ? "New password" : sbUser ? "Account" : acMode === "up" ? "Create account" : "Sign in";
+  const sc = sheet(`<span id="acMark" hidden></span><div class="ebhead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">BOUNTY BOARD</span><b>${title}</b></span><button class="btn" data-ac="done">Close</button></div>
     ${msg ? `<p class="authmsg${bad ? " bad" : ""}" role="status">${esc(msg)}</p>` : ""}${body}`, "Account");
+  wireNameCheck(sc);
   const val = id => ($("#"+id, sc) || {}).value || "";
+  sc.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT"){ const b = $(".btn.primary[data-ac]", sc); if (b){ e.preventDefault(); b.click(); } } });
   sc.addEventListener("click", async e => {
     const t = e.target.closest("[data-ac]"); if (!t) return; const a = t.dataset.ac;
-    if (a === "done"){ closeSheet(); return; }
+    acDraft = {login: val("acLogin").trim() || acDraft.login, user: val("acUser").trim(), email: val("acEmail").trim()};
+    if (a === "done"){ acNameEdit = acPwEdit = false; closeSheet(); return; }
     if (a === "snaps"){ openSnaps(); return; }
-    const email = val("acEmail").trim(), pw = val("acPw");
+    if (a === "admin"){ openAdmin(true); return; }
+    if (a === "toUp" || a === "toIn"){ acMode = a === "toUp" ? "up" : "in"; if (a === "toUp" && acDraft.login && acDraft.login.includes("@")) acDraft.email = acDraft.login; return openAccount(); }
+    if (a === "nameEdit"){ acNameEdit = true; acDraft.user = ""; return openAccount(); }
+    if (a === "nameCancel"){ acNameEdit = false; return openAccount(); }
+    if (a === "pwEdit"){ acPwEdit = true; return openAccount(); }
+    if (a === "pwCancel"){ acPwEdit = false; return openAccount(); }
+    const pw = val("acPw");
     try {
-      if (a === "in"){ if (!email || !pw) return openAccount("Enter your email and password.", true);
-        t.disabled = true; const {error} = await sb.auth.signInWithPassword({email, password: pw}); if (error) throw error; openAccount("Signed in. Your decks are syncing."); }
-      else if (a === "up"){ if (!email || pw.length < 8) return openAccount("Enter your email and a password with at least 8 characters.", true);
-        t.disabled = true; const {data, error} = await sb.auth.signUp({email, password: pw, options: {emailRedirectTo: location.origin + location.pathname}}); if (error) throw error;
-        openAccount(data.session ? "Account created. Your decks are syncing." : `Almost done: we sent a link to ${email}. Open it on this device, then sign in.`); }
-      else if (a === "forgot"){ if (!email) return openAccount("Type your email above first, then tap “Forgot password?”.", true);
-        const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname}); if (error) throw error; openAccount(`We sent a reset link to ${email}.`); }
-      else if (a === "resend"){ if (!email) return openAccount("Type your email above first, then tap “Resend confirmation email”.", true);
-        const {error} = await sb.auth.resend({type: "signup", email, options: {emailRedirectTo: location.origin + location.pathname}}); if (error) throw error; openAccount(`We sent a new confirmation link to ${email}. It works for about an hour.`); }
+      if (a === "in"){ const login = val("acLogin").trim();
+        if (!login || !pw) return openAccount("Enter your username (or email) and password.", true);
+        t.disabled = true;
+        if (login.includes("@")){ const {error} = await sb.auth.signInWithPassword({email: login, password: pw}); if (error) throw error; }
+        else { const j = await callAccount({action: "login", login, password: pw}); const {error} = await sb.auth.setSession(j.session); if (error) throw error; }
+        acDraft = {}; openAccount("Signed in. Your decks are syncing."); }
+      else if (a === "up"){ const user = val("acUser").trim(), email = val("acEmail").trim();
+        if (!UNAME_RX.test(user)) return openAccount("Pick a username: 3–20 letters, numbers or _ (no spaces).", true);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return openAccount("Enter your email. It's only used to reset your password.", true);
+        if (pw.length < 8) return openAccount("Use a password with at least 8 characters.", true);
+        t.disabled = true;
+        if (await nameFree(user) === false) return openAccount(`“${user}” is taken. Try another.`, true);
+        const {data, error} = await sb.auth.signUp({email, password: pw, options: {emailRedirectTo: location.origin + location.pathname, data: {username: user}}}); if (error) throw error;
+        acDraft = {}; acMode = "in";
+        openAccount(data.session ? `Welcome, ${user}! Your decks are syncing.` : `Almost done: we sent a link to ${email}. Open it on this device, then sign in.`); }
+      else if (a === "forgot"){ const login = val("acLogin").trim();
+        if (!login) return openAccount("Type your username or email above first, then tap “Forgot password?”.", true);
+        await callAccount({action: "forgot", login, redirectTo: location.origin + location.pathname});
+        openAccount("If that account exists, we sent a password reset link to its email. Check your inbox (and spam)."); }
+      else if (a === "saveName"){ t.disabled = true; await saveName(val("acUser").trim()); acNameEdit = false; acDraft = {}; openAccount("Username saved."); }
       else if (a === "setpw"){ if (pw.length < 8) return openAccount("Use at least 8 characters.", true);
-        const {error} = await sb.auth.updateUser({password: pw}); if (error) throw error; recovering = false; openAccount("Password changed. You're signed in."); }
+        const {error} = await sb.auth.updateUser({password: pw}); if (error) throw error; recovering = false; acPwEdit = false; openAccount("Password changed."); }
       else if (a === "sync"){ await pull(); openAccount(sbState === "error" ? "" : "Up to date."); }
-      else if (a === "out"){ await sb.auth.signOut(); syncMeta = {}; saveMeta(); openAccount("Signed out. Your decks stay on this device."); }
+      else if (a === "out"){ await sb.auth.signOut(); syncMeta = {}; saveMeta(); myName = null; isAdmin = false; profileLoaded = false; askedName = false; acNameEdit = acPwEdit = false; acMode = "in"; renderLists(); openAccount("Signed out. Your decks stay on this device."); }
     } catch(err){ openAccount(authErr(err), true); }
   });
 }
 $("#acctBtn").onclick = () => openAccount();
+/* ----- Admin: fix other people's accounts (only accounts listed as admins can use it) ----- */
+let admQ = "", admRows = null, admOpen = null, admMsg = "", admBad = false, admDel = null, admTemp = "";
+function tempPw(){ const A = "abcdefghjkmnpqrstuvwxyz23456789", r = new Uint32Array(10); crypto.getRandomValues(r); return "bb-" + [...r].map(x => A[x % A.length]).join(""); }
+async function openAdmin(reload){
+  if (reload || !admRows){ drawAdmin(true);
+    try { admRows = (await callAccount({action: "admin_search", q: admQ})).users; if (reload !== "keep"){ admMsg = ""; admBad = false; } }
+    catch(e){ admRows = admRows || []; admMsg = e.message; admBad = true; } }
+  drawAdmin(false);
+}
+function drawAdmin(loading){
+  const day = t => t ? new Date(t).toLocaleDateString([], {month:"short", day:"numeric", year:"numeric"}) : "never";
+  const rows = (admRows || []).map(u => { const open = admOpen === u.id;
+    return `<div class="admrow${open ? " open" : ""}"><button class="admhead" data-adm="open" data-id="${u.id}" aria-expanded="${open}">
+        <span class="admwho"><b>${u.username ? esc(u.username) : `<i class="muted">no username</i>`}</b>${u.admin ? ` <span class="tag">admin</span>` : ""}${u.confirmed ? "" : ` <span class="tag" style="color:var(--warn)">unconfirmed</span>`}<small>${esc(u.email)}</small></span>
+        <small class="muted admwhen">Joined ${day(u.created_at)}<br>Last in ${day(u.last_sign_in_at)}</small></button>
+      ${open ? `<div class="admact">
+        <label class="fld"><span>Email</span><span class="admline"><input type="email" id="admEmail" value="${esc(u.email)}"><button class="btn sm" data-adm="email" data-id="${u.id}">Save</button></span></label>
+        <label class="fld"><span>Username</span><span class="admline"><input type="text" id="admUser" value="${esc(u.username)}" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20"><button class="btn sm" data-adm="user" data-id="${u.id}">Save</button></span></label>
+        <label class="fld"><span>Temporary password</span><span class="admline"><input type="text" id="admPw" value="${esc(admTemp)}" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn sm" data-adm="pw" data-id="${u.id}">Set</button></span>
+          <small class="muted">Send it to them privately. They sign in with it, then tap Account → Change password.</small></label>
+        ${u.admin ? "" : `<button class="btn sm danger" data-adm="del" data-id="${u.id}">${admDel === u.id ? `Tap again to delete ${esc(u.username || u.email)} for good` : "Delete account"}</button>`}
+      </div>` : ""}</div>`; }).join("");
+  const sc = sheet(`<div class="ebhead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">ADMIN</span><b>Accounts</b></span><span class="row" style="gap:6px"><button class="btn" data-adm="back">‹ Account</button><button class="btn" data-adm="close">Close</button></span></div>
+    ${admMsg ? `<p class="authmsg${admBad ? " bad" : ""}" role="status">${esc(admMsg)}</p>` : ""}
+    <div class="row" style="gap:6px;flex-wrap:nowrap;margin-bottom:10px"><input class="field" id="admQ" placeholder="Find by username or email" value="${esc(admQ)}" aria-label="Find by username or email" autocapitalize="none" style="flex:1"><button class="btn dark" data-adm="find">Find</button></div>
+    <p class="muted" style="font-size:12.5px;margin:0 0 10px">${loading ? "Loading accounts…" : `${(admRows || []).length} account${(admRows || []).length === 1 ? "" : "s"}${admQ ? ` matching “${esc(admQ)}”` : ""}. Tap one to fix it.`}</p>
+    <div class="stack">${rows}</div>`, "Admin");
+  const val = id => ($("#"+id, sc) || {}).value || "";
+  $("#admQ", sc).addEventListener("keydown", e => { if (e.key === "Enter"){ admQ = e.target.value.trim(); admOpen = null; openAdmin(true); } });
+  sc.addEventListener("click", async e => {
+    const t = e.target.closest("[data-adm]"); if (!t) return; const a = t.dataset.adm, id = t.dataset.id;
+    if (a === "close"){ closeSheet(); return; }
+    if (a === "back"){ openAccount(); return; }
+    if (a === "find"){ admQ = val("admQ").trim(); admOpen = null; return openAdmin(true); }
+    if (a === "open"){ admOpen = admOpen === id ? null : id; admDel = null; admTemp = tempPw(); admMsg = ""; return drawAdmin(false); }
+    const u = (admRows || []).find(x => x.id === id); if (!u) return;
+    const who = u.username || u.email;
+    try {
+      t.disabled = true;
+      if (a === "email"){ await callAccount({action: "admin_set_email", id, email: val("admEmail").trim()}); admMsg = `Email for ${who} is now ${val("admEmail").trim().toLowerCase()}.`; }
+      else if (a === "user"){ await callAccount({action: "admin_set_username", id, username: val("admUser").trim()}); admMsg = `${who} is now “${val("admUser").trim()}”.`; if (id === sbUser.id) myName = val("admUser").trim(); }
+      else if (a === "pw"){ const pw = val("admPw"); await callAccount({action: "admin_set_password", id, password: pw}); admMsg = `Temporary password for ${who} is set: ${pw}`; copyText(pw, null); }
+      else if (a === "del"){ if (admDel !== id){ admDel = id; t.disabled = false; return drawAdmin(false); }
+        await callAccount({action: "admin_delete", id}); admMsg = `Deleted ${who}.`; admOpen = null; admDel = null; }
+      admBad = false; openAdmin("keep");
+    } catch(err){ admMsg = err.message; admBad = true; drawAdmin(false); }
+  });
+}
+/* ----- Share your Wish List: a link friends can open without an account ----- */
+function shareURL(id){ return location.origin + location.pathname + "#share=" + id; }
+function myShare(){ return S.wishShare && sbUser && S.wishShare.owner === sbUser.id ? S.wishShare : null; }
+async function syncWishShare(force){
+  const ws = myShare(); if (!sb || !ws || !myName) return false;
+  const payload = {title: `${myName}'s Wish List`, items: S.want || []}, h = stHash(payload);
+  if (!force && h === syncMeta.wsh) return true;
+  const {error} = await sb.from("shared_lists").upsert({id: ws.id, kind: "wish", title: payload.title, items: payload.items, updated_at: new Date().toISOString()});
+  if (!error){ syncMeta.wsh = h; saveMeta(); }
+  return !error;
+}
+async function shareWish(){
+  if (!sb){ toast("Sharing works in the installed app."); return; }
+  if (!sbUser){ openAccount("Sign in to share your Wish List. Friends don't need an account to open it."); return; }
+  if (!myName){ openAccount("Pick a username first. Your shared list is called “<username>'s Wish List”."); return; }
+  const ws = myShare();
+  if (ws){                                   // link already made: share right away (phones need the tap for this)
+    syncWishShare(); const url = shareURL(ws.id);
+    if (matchMedia("(pointer:coarse)").matches && navigator.share){ try { await navigator.share({title: `${myName}'s Wish List`, url}); return; } catch(e){ if (e && e.name === "AbortError") return; } }
+    copyText(url, $("#wantLink")); return;
+  }
+  const a = new Uint32Array(10); crypto.getRandomValues(a); const A = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  S.wishShare = {id: [...a].map(x => A[x % A.length]).join(""), owner: sbUser.id}; save();
+  if (await syncWishShare(true)){ renderLists(); toast("Link ready. Tap Share link to send it."); }
+  else { S.wishShare = null; save(); renderLists(); toast("Couldn't make the link. Try again."); }
+}
+async function stopWishShare(){
+  const ws = myShare(); if (!ws) return;
+  const {error} = await sb.from("shared_lists").delete().eq("id", ws.id);
+  if (error){ toast("Couldn't stop sharing. Try again."); return; }
+  S.wishShare = null; syncMeta.wsh = null; saveMeta(); save(); renderLists(); toast("Your Wish List link is turned off");
+}
+async function openShared(id){
+  if (!/^[A-Za-z0-9]{6,20}$/.test(id)) return;
+  const head = t => `<div class="ebhead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">SHARED LIST</span><b>${t}</b></span><button class="btn" data-sh="close">Close</button></div>`;
+  const wire = sc => { onClose = () => { if (location.hash.startsWith("#share=")) history.replaceState(null, "", location.pathname + "#home"); }; return sc; };
+  wire(sheet(head("Loading…") + `<p class="muted">Getting the list…</p>`, "Shared list")).addEventListener("click", e => { if (e.target.closest("[data-sh=close]")) closeSheet(); });
+  let row = null, failed = false;
+  try { const r = await fetch(`${SB_URL}/rest/v1/shared_lists?id=eq.${id}&select=title,items,kind,updated_at`, {headers: {apikey: SB_KEY}}); const j = await r.json(); row = Array.isArray(j) ? j[0] : null; } catch(e){ failed = true; }
+  if (!row){ wire(sheet(head("List not found") + `<p class="muted">${failed ? "Can't reach the server. Check your connection and open the link again." : "This list isn't shared anymore, or the link is wrong."}</p>`, "Shared list")).addEventListener("click", e => { if (e.target.closest("[data-sh=close]")) closeSheet(); }); return; }
+  const keys = (row.items || []).filter(k => typeof k === "string" && BY.get(vsplit(k).id));
+  const text = row.title + "\n" + keys.map(k => { const v = vsplit(k), c = BY.get(v.id); return `${c.i} ${c.n}${v.suf ? ` (${vname(c, v.suf)})` : ""}`; }).join("\n");
+  const sc = wire(sheet(head(esc(row.title)) + `<p class="muted" style="font-size:13px;margin:0 0 10px">${keys.length} card${keys.length === 1 ? "" : "s"} · updated ${new Date(row.updated_at).toLocaleDateString([], {month:"short", day:"numeric", year:"numeric"})}</p>
+    <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn sm dark" data-sh="copy">Copy card list</button><button class="btn sm" data-sh="add">Add these to my Wish List</button></div>
+    <div class="miniGrid grid" data-size="l">${keys.map(k => { const v = vsplit(k), c = BY.get(v.id); return `<div class="tile" aria-label="${esc(c.n)}">${faceHTML(c, v.suf)}</div>`; }).join("") || `<p class="muted" style="grid-column:1/-1">This list is empty right now.</p>`}</div>`, "Shared list"));
+  sc.addEventListener("click", e => { const t = e.target.closest("[data-sh]"); if (!t) return;
+    if (t.dataset.sh === "close") closeSheet();
+    else if (t.dataset.sh === "copy") copyText(text, null);
+    else if (t.dataset.sh === "add"){ const before = S.want.length; for (const k of keys) if (!S.want.includes(k)) S.want.push(k); save(); renderLists(); toast(S.want.length > before ? `Added ${S.want.length - before} card${S.want.length - before === 1 ? "" : "s"} to your Wish List` : "You already have all of these"); }
+  });
+}
 function loadSupabase(){
   if (!/^https?:$/.test(location.protocol)) return;
   const sc = document.createElement("script");
@@ -3487,7 +3684,8 @@ function loadSupabase(){
     sb.auth.onAuthStateChange((ev, session) => {
       const was = sbUser && sbUser.id; sbUser = session ? session.user : null; setSync(sbUser ? sbState : "off");
       if (ev === "PASSWORD_RECOVERY"){ recovering = true; openAccount("Choose a new password."); return; }
-      if (sbUser && (first || was !== sbUser.id)) setTimeout(pull, 0);
+      if (sbUser && (first || was !== sbUser.id)){ setTimeout(pull, 0); setTimeout(loadProfile, 0); }
+      if (!sbUser && was){ myName = null; isAdmin = false; profileLoaded = false; }
       first = false;
     });
   };
@@ -3508,6 +3706,6 @@ placeHeader(); addEventListener("resize", placeHeader);
 if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 function renderAll(){ compatCache.clear(); renderQuick(); renderResults(); renderDeckViews(); renderDecks(); renderLists(); updateChip(); if (!$("#v-home").hidden) renderHomePage(); }
 renderAll();
-show(location.hash.slice(1) || "home");
+{ const h = location.hash.slice(1); if (h.startsWith("share=")){ show("home"); openShared(h.slice(6)); } else show(h || "home"); }
 })();
 </script>
