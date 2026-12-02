@@ -3362,7 +3362,9 @@ if (location.protocol.startsWith("http")) loadWalls();
 // or comes back to the front. Your own background photos stay on each device.
 const SB_URL = "https://ebsgqefxokkgihfjrvvh.supabase.co", SB_KEY = "sb_publishable_NW0xhb1zRJ4DNj-zLc80xg_9AnJaZGK";
 const SYNC_KEY = "bountyboard.sync";
-let sb = null, sbUser = null, sbState = "off", pushT = null, busy = false, recovering = false;
+let sb = null, sbUser = null, sbState = "off", pushT = null, busy = false, choicePending = false;
+// Opened from a password-reset link: let the person choose a new password before anything syncs.
+let recovering = /type=recovery/.test(location.hash + location.search);
 let syncMeta = (() => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch(e){ return {}; } })();
 const saveMeta = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch(e){} };
 function setSync(st){ sbState = st; const dot = $("#acctBtn .acdot"); if (dot){ dot.hidden = !sbUser; dot.classList.toggle("warn", st === "error"); } }
@@ -3371,7 +3373,8 @@ function cloudDirty(){ if (!sbUser || busy) return; if (!syncMeta.dirty && stHas
 const isBlank = st => !st || !st.decks || st.decks.every(d => d.sample) && !Object.keys(st.owned||{}).length && !(st.wish||[]).length && !(st.treasure||[]).length && !(st.want||[]).length;
 function adopt(data, msg){ snapshot(true); busy = true; syncMeta.hash = stHash(data); saveMeta(); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} if (msg) sessionStorage.setItem("bb.toast", msg); location.reload(); }
 async function push(){
-  if (!sbUser || !sb) return; clearTimeout(pushT);
+  if (!sbUser || !sb || recovering || choicePending) return; clearTimeout(pushT);
+  if (syncMeta.uid !== sbUser.id) return pull();                            // this account hasn't synced on this device yet: ask first
   try {
     const {data: cur} = await sb.from("user_state").select("updated_at").eq("user_id", sbUser.id).maybeSingle();
     if (cur && syncMeta.at && cur.updated_at !== syncMeta.at && syncMeta.uid === sbUser.id){ return pull(); }   // another device saved first
@@ -3381,14 +3384,14 @@ async function push(){
   } catch(e){ setSync("error"); clearTimeout(pushT); pushT = setTimeout(push, 20000); }
 }
 async function pull(){
-  if (!sbUser || !sb) return;
+  if (!sbUser || !sb || recovering) return;
   try {
     const {data, error} = await sb.from("user_state").select("data,updated_at").eq("user_id", sbUser.id).maybeSingle();
     if (error) throw error;
-    if (!data){ return push(); }                                            // brand-new account: upload this device
+    if (!data){ syncMeta = {uid: sbUser.id, at: null, dirty: true}; saveMeta(); return push(); }                                            // brand-new account: upload this device
     if (syncMeta.uid !== sbUser.id){                                         // first time this account is used on this device
       if (isBlank(S)) { syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: false}; saveMeta(); return adopt(data.data, "Loaded your decks from your account"); }
-      if (isBlank(data.data)) return push();
+      if (isBlank(data.data)){ syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: true}; saveMeta(); return push(); }
       return askCombine(data);
     }
     if (data.updated_at === syncMeta.at){ setSync("ok"); if (syncMeta.dirty) push(); return; }
@@ -3421,8 +3424,13 @@ function askCombine(row){
     <div class="twoplaces"><div><small>On this device</small><b>${names(S.decks)}</b></div><div><small>In your account</small><b>${names(row.data.decks)}</b></div></div>
     <div class="choice"><button data-cb="both"><b>Keep everything</b><span>Put them all together. If any show up twice, you can delete the extra.</span></button>
       <button data-cb="acct"><b>Use my account</b><span>This device will match your account.</span></button>
-      <button data-cb="here"><b>Use this device</b><span>Your account will match this device.</span></button></div>`, "Which decks should we keep?");
+      <button data-cb="here"><b>Use this device</b><span>Your account will match this device.</span></button></div>
+    <button class="linkbtn" data-cb="later" style="margin-top:14px">Decide later</button>
+    <p class="muted" style="font-size:12.5px;margin:6px 0 0">Until you pick, nothing syncs and nothing is changed in either place. We'll ask again next time.</p>`, "Which decks should we keep?");
+  choicePending = true;
   sc.addEventListener("click", e => { const t = e.target.closest("[data-cb]"); if (!t) return;
+    if (t.dataset.cb === "later"){ closeSheet(); return; }
+    choicePending = false;
     syncMeta = {uid: sbUser.id, at: row.updated_at, dirty: t.dataset.cb !== "acct"}; saveMeta();
     if (t.dataset.cb === "acct") return adopt(row.data, "Loaded your decks from your account");
     if (t.dataset.cb === "here"){ closeSheet(); syncMeta.at = null; return push().then(()=>toast("Saved this device's decks to your account")); }
@@ -3552,7 +3560,7 @@ function openAccount(msg, bad){
   sc.addEventListener("click", async e => {
     const t = e.target.closest("[data-ac]"); if (!t) return; const a = t.dataset.ac;
     acDraft = {login: val("acLogin").trim() || acDraft.login, user: val("acUser").trim(), email: val("acEmail").trim()};
-    if (a === "done"){ acNameEdit = acPwEdit = false; closeSheet(); return; }
+    if (a === "done"){ acNameEdit = acPwEdit = false; closeSheet(); if (recovering){ recovering = false; setTimeout(pull, 0); } return; }
     if (a === "snaps"){ openSnaps(); return; }
     if (a === "admin"){ openAdmin(true); return; }
     if (a === "toUp" || a === "toIn"){ acMode = a === "toUp" ? "up" : "in"; if (a === "toUp" && acDraft.login && acDraft.login.includes("@")) acDraft.email = acDraft.login; return openAccount(); }
@@ -3583,13 +3591,18 @@ function openAccount(msg, bad){
         openAccount("If that account exists, we sent a password reset link to its email. Check your inbox (and spam)."); }
       else if (a === "saveName"){ t.disabled = true; await saveName(val("acUser").trim()); acNameEdit = false; acDraft = {}; openAccount("Username saved."); }
       else if (a === "setpw"){ if (pw.length < 8) return openAccount("Use at least 8 characters.", true);
-        const {error} = await sb.auth.updateUser({password: pw}); if (error) throw error; recovering = false; acPwEdit = false; openAccount("Password changed."); }
+        const {error} = await sb.auth.updateUser({password: pw}); if (error) throw error; const wasReset = recovering; recovering = false; acPwEdit = false; openAccount("Password changed."); if (wasReset) setTimeout(pull, 600); }
       else if (a === "sync"){ await pull(); openAccount(sbState === "error" ? "" : "Up to date."); }
       else if (a === "out"){ await sb.auth.signOut(); syncMeta = {}; saveMeta(); myName = null; isAdmin = false; profileLoaded = false; askedName = false; acNameEdit = acPwEdit = false; acMode = "in"; renderLists(); openAccount("Signed out. Your decks stay on this device."); }
     } catch(err){ openAccount(authErr(err), true); }
   });
 }
 $("#acctBtn").onclick = () => openAccount();
+// A reset link that expired or was already used comes back with an error instead of a sign-in.
+if (/error_code=otp_expired|error=access_denied/.test(location.hash + location.search)){
+  history.replaceState(null, "", location.pathname + "#home");
+  setTimeout(() => openAccount("That reset link expired or was already used. Type your username or email and tap “Forgot password?” to get a new one.", true), 400);
+}
 /* ----- Admin: fix other people's accounts (only accounts listed as admins can use it) ----- */
 let admQ = "", admRows = null, admOpen = null, admMsg = "", admBad = false, admDel = null, admTemp = "";
 function tempPw(){ const A = "abcdefghjkmnpqrstuvwxyz23456789", r = new Uint32Array(10); crypto.getRandomValues(r); return "bb-" + [...r].map(x => A[x % A.length]).join(""); }
@@ -3698,7 +3711,7 @@ function loadSupabase(){
     let first = true;
     sb.auth.onAuthStateChange((ev, session) => {
       const was = sbUser && sbUser.id; sbUser = session ? session.user : null; setSync(sbUser ? sbState : "off");
-      if (ev === "PASSWORD_RECOVERY"){ recovering = true; openAccount("Choose a new password."); return; }
+      if (ev === "PASSWORD_RECOVERY" || (recovering && sbUser && first)){ recovering = true; first = false; if (sbUser) setTimeout(loadProfile, 0); openAccount("You're signed in from the reset link. Choose a new password."); return; }
       if (sbUser && (first || was !== sbUser.id)){ setTimeout(pull, 0); setTimeout(loadProfile, 0); }
       if (!sbUser && was){ myName = null; isAdmin = false; profileLoaded = false; }
       first = false;
