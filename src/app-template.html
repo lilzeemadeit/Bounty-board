@@ -3742,7 +3742,7 @@ async function openShared(id){
   const wire = sc => { onClose = () => { if (location.hash.startsWith("#share=")) history.replaceState(null, "", location.pathname + "#home"); }; return sc; };
   wire(sheet(head("Loading…") + `<p class="muted">Getting the list…</p>`, "Shared list")).addEventListener("click", e => { if (e.target.closest("[data-sh=close]")) closeSheet(); });
   let row = null, failed = false;
-  try { const r = await fetch(`${SB_URL}/rest/v1/shared_lists?id=eq.${id}&select=title,items,kind,updated_at`, {headers: {apikey: SB_KEY}}); const j = await r.json(); row = Array.isArray(j) ? j[0] : null; } catch(e){ failed = true; }
+  try { const r = await fetch(`${SB_URL}/rest/v1/rpc/get_shared_list`, {method: "POST", headers: {apikey: SB_KEY, "Content-Type": "application/json"}, body: JSON.stringify({list_id: id})}); const j = await r.json(); row = Array.isArray(j) ? j[0] : null; } catch(e){ failed = true; }
   if (!row){ wire(sheet(head("List not found") + `<p class="muted">${failed ? "Can't reach the server. Check your connection and open the link again." : "This list isn't shared anymore, or the link is wrong."}</p>`, "Shared list")).addEventListener("click", e => { if (e.target.closest("[data-sh=close]")) closeSheet(); }); return; }
   const keys = (row.items || []).filter(k => typeof k === "string" && BY.get(vsplit(k).id));
   const text = row.title + "\n" + keys.map(k => { const v = vsplit(k), c = BY.get(v.id); return `${c.i} ${c.n}${v.suf ? ` (${vname(c, v.suf)})` : ""}`; }).join("\n");
