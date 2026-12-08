@@ -4,7 +4,7 @@ Input : punk-records/english/data/*.json + packs.json (official English card lis
 Output: cards.json  — one record per gameplay card, with printings, effect tags and
         parsed leader conditions (used by the compatibility filter).
 """
-import json, glob, re, sys, os, collections, html
+import json, glob, re, sys, os, collections, html, datetime
 
 SRC = sys.argv[1]          # .../punk-records/english
 OUT = sys.argv[2]
@@ -215,26 +215,58 @@ for base in sorted(by_base, key=sort_key):
     if base in BANNED: rec["ban"] = 1
     out.append(rec)
 
+def set_key(s):
+    m = re.match(r"([A-Z]+)-?(\d+)", s)
+    if not m: return (9, 0)
+    return ({"OP": 0, "EB": 1, "PRB": 2, "ST": 3}.get(m.group(1), 5), int(m.group(2)))
+
+# Sets, with their names and kind, for the set picker. Group comes from Bandai's pack title
+# ("BOOSTER PACK", "EXTRA BOOSTER", "STARTER DECK EX"…); order within a kind = Bandai's pack id.
+used = {v[1] for r in out for v in r["v"]}
+info = {}
+for pid, p in packs.items():
+    lab = pack_label(pid)
+    if lab not in used or lab in info: continue
+    tp = p.get("title_parts") or {}
+    pre = (tp.get("prefix") or "").upper()
+    grp = ("promo" if lab in ("Promo", "Other") else "starter" if "DECK" in pre else "extra" if "EXTRA" in pre
+           else "premium" if "PREMIUM" in pre else "booster" if "BOOSTER" in pre else "other")
+    info[lab] = {"n": pack_name(pid) if lab not in ("Promo", "Other") else ("Promotion cards" if lab == "Promo" else "Other products"),
+                 "g": grp, "o": int(pid) if pid.isdigit() else 0}
+for lab in used - info.keys():
+    info[lab] = {"n": "", "g": "other", "o": 0}
+sets = sorted(used, key=set_key)
+boosters = sorted((l for l in sets if info[l]["g"] == "booster"), key=lambda l: info[l]["o"])
+newest = boosters[-1] if boosters else (sets[0] if sets else "")
+# Newest of each kind (booster / extra / premium / starter), newest pack id first: the quick picks.
+latest = []
+for g in ("booster", "extra", "premium", "starter"):
+    ids = sorted((l for l in sets if info[l]["g"] == g), key=lambda l: -info[l]["o"])
+    latest += ids[:2 if g in ("booster", "starter") else 1]
+
+# "updated" = the day the card list last changed (not every nightly run), so the note in the app stays honest.
+prev = {}
+try:
+    prev = json.load(open(OUT, encoding="utf-8"))
+except (OSError, ValueError):
+    pass
+updated = datetime.date.today().isoformat()
+if prev.get("cards") == out and (prev.get("meta") or {}).get("setInfo") and prev["meta"].get("updated"):
+    updated = prev["meta"]["updated"]
+
 meta = {
-    "updated": "2026-10-30",
-    "through": "OP-17",
+    "updated": updated,
+    "through": newest,
+    "newest": newest,
+    "latest": latest,
     "banned": BANNED,
     "pairs": BANNED_PAIRS,
     "stdPermitted": STD_PERMITTED,
     "stdBlock4": STD_BLOCK4,
     "tags": [[k, label] for k, label, _ in TAGS] + [["trigger", "Has Trigger"]],
-    "sets": [],
+    "sets": sets,
+    "setInfo": {l: [info[l]["n"], info[l]["g"], info[l]["o"]] for l in sets},
 }
-seen = set()
-for r in out:
-    for v in r["v"]:
-        if v[1] not in seen:
-            seen.add(v[1])
-def set_key(s):
-    m = re.match(r"([A-Z]+)-?(\d+)", s)
-    if not m: return (9, 0)
-    return ({"OP": 0, "EB": 1, "PRB": 2, "ST": 3}.get(m.group(1), 5), int(m.group(2)))
-meta["sets"] = sorted(seen, key=set_key)
 json.dump({"meta": meta, "cards": out}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 
 # ---------- report ----------
