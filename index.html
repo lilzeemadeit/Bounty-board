@@ -438,6 +438,7 @@ html.building #chipCount{display:none}
 .linkbtn{background:none;border:0;padding:0;text-align:left;color:var(--muted);text-decoration:underline;text-underline-offset:2px;font-size:13px;justify-self:start}
 .saveto{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:10px}
 .savebtns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.clpick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px;padding:8px;border:1px dashed var(--line);border-radius:10px}
 .buypick{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:4px}
 .savesub{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:8px 0 2px}
 .savehd{font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -907,6 +908,33 @@ addEventListener("storage", e => {
   try { S = combine(JSON.parse(e.newValue), S); lastRaw = e.newValue; if (typeof renderAll === "function") renderAll(); if (curTab === "home") renderHomePage(); } catch(err){}
 });
 const uid = () => Math.random().toString(36).slice(2,9);
+// Card Lists: S.clists = [{id, name, items: [card keys, newest first], created, updated, share?: {id, owner}, from?}].
+// Saves from before Card Lists had one Wish List (S.want, shared as S.wishShare): it becomes the list "Wish List"
+// (id "want"), keeping its share link. Runs on every load and after combining saves, so an older device's
+// Wish List additions still land in that list.
+function migrateLists(st){
+  if (!st) return st;
+  st.clists = (st.clists || []).filter(l => l && l.id);
+  for (const l of st.clists){ l.name = l.name || "List"; l.items = l.items || []; }
+  const old = st.want || [];
+  if ((old.length || st.wishShare) && !(st.gone && st.gone.want)){
+    let l = st.clists.find(x => x.id === "want");
+    if (!l){ l = {id: "want", name: "Wish List", items: [], created: Date.now(), updated: Date.now()}; st.clists.push(l); }
+    for (const k of old) if (!l.items.includes(k)){ l.items.push(k); l.updated = Date.now(); }
+    if (st.wishShare && !l.share) l.share = st.wishShare;
+  }
+  delete st.want; delete st.wishShare;
+  return st;
+}
+const listById = id => S.clists.find(l => l.id === id);
+function newCardList(name, items){
+  const l = {id: uid(), name: (name || "").trim() || "New list", items: items || [], created: Date.now(), updated: Date.now()};
+  S.clists.unshift(l); return l;
+}
+function touchList(l){ l.updated = Date.now(); save(); }
+function listText(l){
+  return l.name + "\n" + l.items.map(k => { const v = vsplit(k), c = BY.get(v.id); return c ? `${c.i} ${c.n}${v.suf ? ` (${vname(c, v.suf)})` : ""}` : ""; }).filter(Boolean).join("\n");
+}
 
 function sampleDeck(){
   const cards = {};
@@ -929,7 +957,7 @@ for (const w of S.wish){            // Buy Lists: {need: copies to buy per card,
   w.mode = w.mode || "all";
 }
 S.treasure = S.treasure || [];
-S.want = S.want || [];          // Wish List: cards you have your eye on (not tied to a build)
+migrateLists(S);                // Card Lists: any number of named lists of cards (the old single Wish List became one of them)
 S.favLeaders = S.favLeaders || [];
 S.pools = S.pools || {};      // leaderId -> {cards:{cardId: addedAt}}  (the ★ Leader Pool's own ideas)
 S.prefs = Object.assign({grid:"l", sort:"rel", compat:true, matchLeader:true, pool:"all", arts:true}, S.prefs||{});
@@ -1446,7 +1474,7 @@ function renderHomePage(){
       <button class="hact pri" data-h="new">${ICON.plus}New deck</button>
       <button class="hact" data-h="import">${ICON.imp}Import cardlist</button>
       <button class="hact" data-h="buy">${ICON.buy}Buy List</button>
-      <button class="hact" data-h="wish">${ICON.wish}Wish List</button>
+      <button class="hact" data-h="wish">${ICON.wish}Card Lists</button>
     </div>
     ${evs.map(e => `<section class="hsetbox" aria-label="${esc(e.name)}">
       <span class="hdays">${e.days === 0 ? `<b>TODAY</b>` : `<b>${e.days}</b><small>DAY${e.days === 1 ? "" : "S"}</small>`}</span>
@@ -1463,7 +1491,7 @@ $("#v-home").addEventListener("click", e => {
   if (h === "new"){ makeBuild(null).then(nd => { if (!nd) return; workOn(nd.id); FB.cats = new Set(["L"]); FB.lock = false; renderAll(); openBuild("add"); toast("New deck: pick its leader"); }); return; }
   if (h === "import"){ openImportList(); return; }
   if (h === "buy"){ listTab = "wish"; go("lists"); return; }
-  if (h === "wish"){ listTab = "want"; go("lists"); return; }
+  if (h === "wish"){ listTab = "want"; openCL = null; go("lists"); return; }
 });
 
 /* ================= Import cardlist: paste a list, then choose where it goes ================= */
@@ -1478,7 +1506,7 @@ function openImportList(){
     const sum = text.trim() ? `<div class="impsum"><div class="row" style="gap:8px;align-items:baseline"><b class="big">${total}</b><span>card${total===1?"":"s"} found · ${kinds + (L?1:0)} different</span>${L ? `<span class="ok" style="margin-left:auto;font-weight:700">✓ Leader: ${esc(L.n)}</span>` : ""}</div>
         ${[...P.errors, ...P.notes.filter(x => /^(Skipped|More than one card)/.test(x))].slice(0, 4).map(x => `<div class="warnline">${esc(x)}</div>`).join("")}</div>` : "";
     const opt = (k, label, sub, inner) => `<label class="impopt${dest===k?" on":""}"><span class="row" style="gap:10px;flex-wrap:nowrap"><input type="radio" name="impDest" value="${k}" ${dest===k?"checked":""}><span><b>${label}</b><small>${sub}</small></span></span>${dest===k && inner ? `<span class="impin">${inner}</span>` : ""}</label>`;
-    const lists = `<select class="field" id="impList" aria-label="Which list"><optgroup label="Buy Lists">${S.wish.map(w => `<option value="w:${w.id}" ${listSel==="w:"+w.id?"selected":""}>${esc(w.name)}</option>`).join("")}<option value="w:new" ${listSel==="w:new"?"selected":""}>+ New Buy List</option></optgroup><option value="want" ${listSel==="want"?"selected":""}>Wish List</option><option value="box" ${listSel==="box"?"selected":""}>☆Treasure Box☆</option><option value="own" ${listSel==="own"?"selected":""}>My Collection (cards I own)</option></select>`;
+    const lists = `<select class="field" id="impList" aria-label="Which list"><optgroup label="Buy Lists">${S.wish.map(w => `<option value="w:${w.id}" ${listSel==="w:"+w.id?"selected":""}>${esc(w.name)}</option>`).join("")}<option value="w:new" ${listSel==="w:new"?"selected":""}>+ New Buy List</option></optgroup><optgroup label="Card Lists">${S.clists.map(l => `<option value="l:${l.id}" ${listSel==="l:"+l.id?"selected":""}>${esc(l.name)}</option>`).join("")}<option value="l:new" ${listSel==="l:new"?"selected":""}>+ New card list</option></optgroup><option value="box" ${listSel==="box"?"selected":""}>☆Treasure Box☆</option><option value="own" ${listSel==="own"?"selected":""}>My Collection (cards I own)</option></select>`;
     const blds = `<select class="field" id="impBuild" aria-label="Which build">${recentBuilds().map(x => { const XL = x.leader && BY.get(x.leader); return `<option value="${x.id}" ${buildSel===x.id?"selected":""}>${esc(x.name)}${XL ? " · " + esc(XL.n) : ""} (${deckCount(x)}/50)</option>`; }).join("")}</select>`;
     const sc = sheet(step === 1 ? `<div class="shead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">STEP 1 OF 2</span><h2 class="h2" style="margin:0">Import cardlist</h2></span><button class="btn sm x" data-im="close" style="margin-left:auto">Cancel</button></div>
         <p class="muted" style="margin:0 0 10px;font-size:14px">Paste one card per line. Lists from other deck builders, OPTCGSim, or just card numbers all work.</p>
@@ -1532,10 +1560,13 @@ function openImportList(){
         if (!w) w = newBuyList("Imported list", [], {});
         const nd = needOf(w); for (const [id, q] of all) nd[id] = (nd[id] || 0) + q;
         where = w.name; listTab = "wish";
-      } else if (listSel === "want" || listSel === "box"){
-        const arr = listSel === "want" ? S.want : S.treasure;
-        for (const [id, , art] of all){ const k = id + art; if (!arr.includes(k)) arr.push(k); }
-        where = listSel === "want" ? "Wish List" : "☆Treasure Box☆"; listTab = listSel === "want" ? "want" : "box";
+      } else if (listSel.startsWith("l:")){
+        const l = listById(listSel.slice(2)) || newCardList("Imported list");
+        for (const [id, , art] of all){ const k = id + art; if (!l.items.includes(k)) l.items.push(k); }
+        l.updated = Date.now(); where = l.name; listTab = "want"; openCL = l.id;
+      } else if (listSel === "box"){
+        for (const [id, , art] of all){ const k = id + art; if (!S.treasure.includes(k)) S.treasure.push(k); }
+        where = "☆Treasure Box☆"; listTab = "box";
       } else {
         for (const [id, q] of all) S.owned[id] = (S.owned[id] || 0) + q;
         where = "My Collection"; listTab = "coll";
@@ -1765,7 +1796,7 @@ function openCard(id, suf, after, back){
   const c = BY.get(id); if (!c) return;
   const d0 = deck();
   let art = suf || (ctx === "build" && !d0.ghost && d0.cards[c.i] ? d0.cards[c.i].art || "" : "");
-  let artPicked = !!suf, addOpen = false;
+  let artPicked = !!suf, addOpen = false, listOpen = false;
   const artFor = dk => artPicked ? art : (dk.cards[c.i]?.art ?? art);
   const vk = () => c.i + art;
   const me = () => openCard(id, art, after, back);
@@ -1878,6 +1909,7 @@ function openCard(id, suf, after, back){
     const lists = S.wish.map(w=>`<option value="${w.id}" ${w.id===buyTarget?"selected":""}>${esc(w.name)}</option>`).join("");
     const inBuy = S.wish.reduce((n, w) => n + Math.max(0, (needOf(w)[c.i] || 0) - (w.got[c.i] || 0)), 0);
     const isLeader = c.c === "L";
+    const inLists = S.clists.filter(l => l.items.includes(vk()));
     $("#layer").innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(c.n)}"><div class="grab"></div><div class="gut">
       <div class="shead">${back ? `<button class="btn sm" id="cBack">‹ Back</button>` : ""}<span class="mono muted">${c.i}${art}</span>${nav ? `<span class="cnav"><button id="cPrev" aria-label="Previous card" ${navI ? "" : "disabled"}>‹</button><span class="muted mono">${navI+1}/${nav.length}</span><button id="cNext" aria-label="Next card" ${navI < nav.length-1 ? "" : "disabled"}>›</button></span>` : ""}<button class="btn sm x" id="cClose" style="margin-left:auto">Close</button></div>
       <div class="pop">
@@ -1903,9 +1935,10 @@ function openCard(id, suf, after, back){
             <div class="savehd">Save to</div>
             <div class="savebtns">
               <button class="chip tog" id="svBuy" aria-pressed="${inBuy > 0}">Buy List${inBuy ? ` · ${inBuy}` : ""}</button>
-              <button class="chip tog" id="svWant" aria-pressed="${S.want.includes(vk())}">Wish List</button>
+              <button class="chip tog" id="svList" aria-pressed="${inLists.length > 0}" aria-expanded="${listOpen}">${inLists.length === 1 ? esc(inLists[0].name) : inLists.length ? `${inLists.length} lists` : "Card List"} <span aria-hidden="true">${listOpen ? "▴" : "▾"}</span></button>
               <button class="chip tog" id="tBox" aria-pressed="${S.treasure.includes(vk())}">☆Treasure Box☆</button>
             </div>
+            ${listOpen ? `<div class="clpick" role="group" aria-label="Card Lists">${S.clists.map(l => `<button class="chip tog" data-cltog="${l.id}" aria-pressed="${l.items.includes(vk())}">${esc(l.name)}</button>`).join("")}<button class="chip" data-clnew="1">+ New list</button></div>` : ""}
             ${S.wish.length > 1 ? `<label class="buypick"><span class="muted">Buy List adds to</span><select class="btn sm" id="wSel" aria-label="Which Buy List">${lists}</select></label>` : ""}
             ${isLeader ? leaderCtl(d) : targetHTML()}
             <div class="msg" id="cMsg" role="alert"></div>
@@ -1989,7 +2022,9 @@ function openCard(id, suf, after, back){
       let w = S.wish.find(x => x.id === buyTarget);
       if (!w){ w = newBuyList("My Buy List", [], {}); buyTarget = w.id; }
       const nd = needOf(w); nd[c.i] = (nd[c.i]||0) + 1; save(); toast(`Added to ${w.name} (${nd[c.i] - (w.got[c.i]||0)} to buy)`); }
-    else if (t.id === "svWant"){ const i = S.want.indexOf(vk()); if (i >= 0) S.want.splice(i,1); else S.want.unshift(vk()); save(); toast(i >= 0 ? "Removed from Wish List" : "Added to Wish List"); }
+    else if (t.id === "svList"){ listOpen = !listOpen; if (listOpen && !S.clists.length){ listOpen = false; askName("New card list", "New list").then(nm => { if (nm == null) return; const l = newCardList(nm, [vk()]); save(); renderLists(); toast(`Added to ${l.name}`); listOpen = true; if ($("#scrim")) draw(); }); return; } }
+    else if (t.dataset.cltog){ const l = listById(t.dataset.cltog); if (!l) return; const i = l.items.indexOf(vk()); if (i >= 0) l.items.splice(i,1); else l.items.unshift(vk()); touchList(l); renderLists(); toast(i >= 0 ? `Removed from ${l.name}` : `Added to ${l.name}`); }
+    else if (t.dataset.clnew){ askName("New card list", "New list").then(nm => { if (nm == null) return; const l = newCardList(nm, [vk()]); save(); renderLists(); toast(`Added to ${l.name}`); if ($("#scrim")) draw(); }); return; }
     else if (t.id === "useArt"){ d.cards[c.i].art = art; touch(d); toast("This build uses this art now"); }
     else if (t.dataset.unpool){ delete S.pools[t.dataset.unpool].cards[c.i]; save(); toast(`Removed from ★ ${BY.get(t.dataset.unpool).n} Pool`); }
     else if (t.id === "openPool"){ closeSheet(); poolView = c.i; renderDecks(); go("decks"); return; }
@@ -2738,7 +2773,7 @@ function buyRows(w){
   const runs = new Map();
   const addRun = (id, d, q) => { if (!runs.has(id)) runs.set(id, []); runs.get(id).push([d, q]); };
   for (const d of decks){ if (d.leader) addRun(d.leader, d, 1); for (const [id,v] of Object.entries(d.cards)) addRun(id, d, v.q); }
-  const wants = w.incWant ? new Set((S.want||[]).map(k => vsplit(k).id).filter(id => !(S.owned[id] > 0))) : new Set();
+  const wants = w.incWant ? new Set(((listById("want")||{}).items||[]).map(k => vsplit(k).id).filter(id => !(S.owned[id] > 0))) : new Set();
   const ids = new Set([...runs.keys(), ...Object.keys(w.items).filter(k=>w.items[k]>0), ...wants]);
   const rows = []; let covered = 0;
   const perDeck = new Map(decks.map(d=>[d.id, 0]));
@@ -2763,22 +2798,20 @@ function buyRows(w){
   rows.sort((a,b)=>"LCES".indexOf(a.c.c)-"LCES".indexOf(b.c.c) || (a.c.k??0)-(b.c.k??0) || a.c._order-b.c._order);
   return {rows, decks, covered, perDeck, total: rows.reduce((n,r)=>n+r.total,0)};
 }
-function wantText(){
-  return "Wish List\n" + (S.want||[]).map(k => { const v = vsplit(k), c = BY.get(v.id); return c ? `${c.i} ${c.n}${v.suf ? ` (${vname(c, v.suf)})` : ""}` : ""; }).filter(Boolean).join("\n");
-}
 // A Buy List's copies to buy, fixed when it was made (older lists are worked out once, then kept).
 function needOf(w){
   if (!w.need){ w.need = {}; for (const r of buyRows(w).rows) w.need[r.c.i] = r.total; }
   w.have = w.have || {};
   return w.need;
 }
-// How many copies of each card the picked builds (and Wish List) run.
-function runsFor(deckIds, share, withWant){
+// How many copies of each card the picked builds (and Card Lists, one copy per card) run.
+const isCL = x => x.startsWith("cl:");
+function runsFor(deckIds, share, listIds){
   const need = {};
   for (const id of deckIds){ const d = S.decks.find(x => x.id === id); if (!d) continue;
     const add = (cid, q) => { need[cid] = share ? Math.max(need[cid] || 0, q) : (need[cid] || 0) + q; };
     if (d.leader) add(d.leader, 1); for (const [cid, v] of Object.entries(d.cards)) add(cid, v.q); }
-  if (withWant) for (const k of S.want){ const id = vsplit(k).id; if (!need[id]) need[id] = 1; }
+  for (const lid of listIds || []){ const l = listById(lid); if (l) for (const k of l.items){ const id = vsplit(k).id; if (!need[id]) need[id] = 1; } }
   return need;
 }
 // What's still left to buy, and what's been bought, as card rows.
@@ -2795,11 +2828,11 @@ function newBuyList(name, decks, need, have){
   const w = {id: uid(), name, items: {}, decks, mode: "all", need, have: have || {}, got: {}, created: Date.now()};
   S.wish.unshift(w); return w;
 }
-// Make a Buy List from builds (and the Wish List): what they need that My Collection doesn't cover.
-function makeBuyList(deckIds, share, withWant, have){
-  const need = runsFor(deckIds, share, withWant);
+// Make a Buy List from builds (and Card Lists): what they need that My Collection doesn't cover.
+function makeBuyList(deckIds, share, listIds, have){
+  const need = runsFor(deckIds, share, listIds);
   const names = deckIds.map(id => S.decks.find(d => d.id === id)).filter(Boolean).map(d => d.name);
-  if (withWant) names.push("Wish List");
+  for (const lid of listIds || []){ const l = listById(lid); if (l) names.push(l.name); }
   const name = names.length > 3 ? `${names.slice(0,3).join(" + ")} +${names.length - 3}` : names.join(" + ") || "Buy List";
   return newBuyList(name, deckIds, need, have);
 }
@@ -2832,7 +2865,7 @@ function buyListsHTML(){
   const box = d => `<label class="ar"><input type="checkbox" data-nsel="${d.id}" ${newSel.has(d.id) ? "checked" : ""}><span class="nm2">${esc(d.name)}</span><span class="st">${deckCount(d)}/50</span></label>`;
   const nPick = newSel.size;
   if (newOpen && newStep === 2){
-    const need = runsFor([...newSel].filter(x => x !== "want"), newShare, newSel.has("want"));
+    const need = runsFor([...newSel].filter(x => !isCL(x)), newShare, [...newSel].filter(isCL).map(x => x.slice(3)));
     const rows = Object.entries(need).map(([id, q]) => [BY.get(id), q, Math.min(q, newHave[id] || 0)]).filter(r => r[0]).sort((a,b) => cardOrder(a[0], b[0]));
     const tot = rows.reduce((n, r) => n + r[1] - r[2], 0);
     return `<div class="newwrap"><div class="newpick">
@@ -2846,10 +2879,10 @@ function buyListsHTML(){
       <div class="newscroll">
         ${groups.map(g => `<div class="ag"><div class="agh"><span class="sw" style="background:${bandBg(g.L)}"></span>${esc(g.L.n)}</div>${g.decks.map(box).join("")}</div>`).join("")}
         ${none.length ? `<div class="ag"><div class="agh"><span class="sw" style="background:var(--line)"></span>No leader yet</div>${none.map(box).join("")}</div>` : ""}
-        ${S.want.length ? `<div class="ag"><div class="agh">Other</div><label class="ar"><input type="checkbox" data-nsel="want" ${newSel.has("want") ? "checked" : ""}><span class="nm2">Wish List</span><span class="st">${S.want.length} cards</span></label></div>` : ""}
-        ${!S.decks.length && !S.want.length ? `<p class="muted">Make a build first, then come back to buy what it needs.</p>` : ""}
+        ${S.clists.some(l => l.items.length) ? `<div class="ag"><div class="agh">Card Lists</div>${S.clists.filter(l => l.items.length).map(l => `<label class="ar"><input type="checkbox" data-nsel="cl:${l.id}" ${newSel.has("cl:" + l.id) ? "checked" : ""}><span class="nm2">${esc(l.name)}</span><span class="st">${l.items.length} card${l.items.length === 1 ? "" : "s"}</span></label>`).join("")}</div>` : ""}
+        ${!S.decks.length && !S.clists.some(l => l.items.length) ? `<p class="muted">Make a build first, then come back to buy what it needs.</p>` : ""}
       </div>
-      ${[...newSel].filter(x => x !== "want").length > 1 ? `<label class="ar" style="border-top:1px solid var(--line)"><input type="checkbox" data-nshare="1" ${newShare ? "checked" : ""}><span class="nm2">These builds share cards<small style="display:block;color:var(--muted);font-weight:400">Only buy enough for the build that runs the most</small></span></label>` : ""}
+      ${[...newSel].filter(x => !isCL(x)).length > 1 ? `<label class="ar" style="border-top:1px solid var(--line)"><input type="checkbox" data-nshare="1" ${newShare ? "checked" : ""}><span class="nm2">These builds share cards<small style="display:block;color:var(--muted);font-weight:400">Only buy enough for the build that runs the most</small></span></label>` : ""}
       <button class="btn primary" data-wstep="2" ${nPick ? "" : "disabled"} style="width:100%;margin-top:8px">${nPick ? `Next · ${nPick} pick${nPick === 1 ? "" : "s"}` : "Tick what you're buying for"}</button>
     </div>` : "";
   const entry = x => { const L = leftOf(x), allDone = !L.total && L.all > 0;
@@ -2867,16 +2900,157 @@ function printList(w){
   addEventListener("afterprint", done);
   setTimeout(() => { window.print(); setTimeout(done, 1500); }, 400);
 }
+// Card Lists: named lists of cards for any reason (ideas, trades, wants). Not tied to a build.
+let openCL = null, clRename = false, clDel = false, clUndo = null;   // clUndo: cards last moved off a list {lid, where, items: [[index, key]]}
+function cardListsHTML(){
+  const l = openCL && listById(openCL);
+  if (l){
+    const sh = myShare(l), n = l.items.length;
+    return `<button class="btn sm" data-clback="1">‹ Card Lists</button>
+      <div class="blhead"><span class="blt">${clRename ? `<input class="field" id="clName" value="${esc(l.name)}" maxlength="40" autofocus>` : `<b>${esc(l.name)}</b>`}<button class="linkbtn" data-clren="1">${clRename ? "Save" : "✎ Rename"}</button></span>
+        <span class="count">${n} card${n === 1 ? "" : "s"}</span></div>
+      <div class="row" style="margin:6px 0 4px"><button class="btn sm dark" data-clcopy="1" ${n ? "" : "disabled"}>Copy card list</button><button class="btn sm primary" data-clshare="1">${sh ? "Share link" : "Make a share link"}</button><button class="btn sm" data-cltob="1" ${n ? "" : "disabled"}>Add to…</button><button class="btn sm danger" data-cldel="1" style="margin-left:auto">${clDel ? "Tap again to delete" : "Delete"}</button></div>
+      ${sh ? `<div class="sharebox"><p>Friends can open <b>${esc(myName ? myName + "'s " + l.name : l.name)}</b> with this link, no account needed. It updates when this list changes.</p><div class="out mono" id="clLink">${esc(shareURL(sh.id))}</div><button class="linkbtn" data-clstop="1">Stop sharing</button></div>` : ""}
+      <p class="muted" style="font-size:13px;margin:6px 0 10px">${n ? "Tap a card for details. To add or remove cards, open any card and use Save to → Card List." : "Empty. Open any card (search on the Cards tab) and tap Save to → Card List → " + esc(l.name) + "."}</p>
+      <div class="miniGrid grid" data-size="l">${l.items.map(k => { const v = vsplit(k), c = BY.get(v.id); return c ? `<button class="tile" data-open="${v.id}" data-suf="${v.suf}">${faceHTML(c, v.suf)}</button>` : ""; }).join("")}</div>
+      ${clUndo && clUndo.deleted && clUndo.into === l.id ? `<div class="sharebox" style="margin-top:14px"><p>Merged <b>${esc(clUndo.deleted.name)}</b> into this list and deleted it.</p><button class="btn sm primary" data-clundo="1">Bring ${esc(clUndo.deleted.name)} back</button></div>` : ""}
+      ${clUndo && clUndo.lid === l.id ? `<div class="sharebox" style="margin-top:14px"><p>Moved ${clUndo.items.length} card${clUndo.items.length === 1 ? "" : "s"} to <b>${esc(clUndo.where)}</b> and took ${clUndo.items.length === 1 ? "it" : "them"} off this list.</p><button class="btn sm primary" data-clundo="1">Put them back on this list</button></div>` : ""}`;
+  }
+  const entry = x => `<button class="blentry" data-clopen="${x.id}"><span class="ble"><b>${esc(x.name)}</b><small>${x.updated ? shortDate(x.updated) + " · " : ""}${x.items.length} card${x.items.length === 1 ? "" : "s"}${myShare(x) ? " · shared" : ""}</small></span><span aria-hidden="true" class="chev">›</span></button>`;
+  return `<p class="muted" style="font-size:13px;margin:0 0 10px">Lists of cards for any reason: a deck idea, cards to trade for, cards you want. No build needed. Add cards from any card's popup (Save to → Card List).</p>
+    <button class="btn primary newbtn" data-clnew="1">+ New list</button>
+    ${clUndo && clUndo.deleted ? `<div class="sharebox" style="margin-top:12px"><p>Merged <b>${esc(clUndo.deleted.name)}</b> into ${esc(clUndo.where)} and deleted it.</p><button class="btn sm primary" data-clundo="1">Bring ${esc(clUndo.deleted.name)} back</button></div>` : ""}
+    <div class="stack" style="margin-top:12px">${S.clists.length ? S.clists.map(entry).join("") : `<p class="muted">No lists yet. Tap + New list, give it a name, then add cards to it.</p>`}</div>`;
+}
+// Add to…: add a Card List's cards to a build or a new deck (pick cards and copies), to a Buy List (pick cards
+// and copies to buy), or to another Card List (pick cards; adding all of them is how two lists are merged).
+// Then ask whether to keep them on this list. Keeping is the default: closing the sheet, or anything going
+// wrong, leaves the list as it was, and taking cards off (or deleting a merged list) can be undone from Card Lists.
+function openAddTo(l){
+  const groups = new Map();                                  // one row per card (two printings of a card = one row)
+  for (const k of l.items){ const v = vsplit(k), c = BY.get(v.id); if (!c) continue; if (!groups.has(c.i)) groups.set(c.i, {c, art: v.suf, keys: []}); groups.get(c.i).keys.push(k); }
+  const rows = [...groups.values()].sort((a, b) => cardOrder(a.c, b.c));
+  const others = () => S.clists.filter(x => x.id !== l.id);
+  let target = recentBuilds()[0] ? "b:" + recentBuilds()[0].id : others()[0] ? "l:" + others()[0].id : "b:new", name = "", step = 1, result = null;
+  const qty = {}, lead = {v: null}, onList = {};
+  for (const r of rows){ if (r.c.c !== "L") qty[r.c.i] = 1; onList[r.c.i] = true; }
+  const toList = () => target.startsWith("l:"), toBuy = () => target.startsWith("w:");
+  const bl = () => toBuy() && target !== "w:new" ? S.wish.find(x => "w:" + x.id === target) : null;
+  const dk = () => target.startsWith("b:") && target !== "b:new" ? S.decks.find(x => "b:" + x.id === target) : null;
+  const dl = () => toList() && target !== "l:new" ? listById(target.slice(2)) : null;
+  const room = r => { if (toBuy()) return 99; const d = dk(); return Math.max(0, limitFor(r.c) - ((d && d.cards[r.c.i]) ? d.cards[r.c.i].q : 0)); };
+  const canLead = () => { const d = dk(); return !d || !d.leader; };
+  const draw = () => {
+    const d = dk(), L = d && d.leader && BY.get(d.leader), tl = dl();
+    if (lead.v && !canLead()) lead.v = null;
+    for (const r of rows) if (!(r.c.i in qty)) qty[r.c.i] = r.c.c === "L" ? 0 : 1;
+    if (!toList()) for (const r of rows) if (r.c.c !== "L" || toBuy()) qty[r.c.i] = Math.min(qty[r.c.i], room(r));
+    const nSend = toList() ? rows.filter(r => onList[r.c.i]).length : rows.reduce((n, r) => n + (r.c.c === "L" && !toBuy() ? (lead.v === r.c.i ? 1 : 0) : qty[r.c.i]), 0);
+    const check = (attr, id, on, dis, label, sub) => `<label class="t" style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${attr}="${id}" ${on ? "checked" : ""} ${dis ? "disabled" : ""}><span><b>${esc(label)}</b><span class="mono muted" style="display:block">${sub}</span></span></label>`;
+    const row = r => {
+      const c = r.c, bar = `<span class="bar" style="background:${bandBg(c)}"></span>`;
+      if (toList()){ const has = tl && r.keys.every(k => tl.items.includes(k)); return `<div class="li haverow">${bar}${check("data-tbl", c.i, onList[c.i], false, c.n, c.i + (has ? ` · already on ${esc(tl.name)}` : ""))}</div>`; }
+      if (c.c === "L" && !toBuy()){ const ok = canLead(); return `<div class="li haverow">${bar}${check("data-tblead", c.i, lead.v === c.i, !ok, c.n, `${c.i} · ${ok ? "use as this build's leader" : `leader · this build already has ${esc(L ? L.n : "one")}`}`)}</div>`; }
+      const q = qty[c.i], max = room(r), inB = d && d.cards[c.i] ? d.cards[c.i].q : 0, off = L && !sharesColor(c, L), w = bl(), inW = w ? Math.max(0, (needOf(w)[c.i] || 0) - (w.have[c.i] || 0) - (w.got[c.i] || 0)) : 0;
+      return `<div class="li haverow">${bar}${check("data-tbon", c.i, q > 0, !max, c.n, `${c.i}${inB ? ` · ${inB} in build` : ""}${inW ? ` · ${inW} to buy already` : ""}${!max ? " · build has the most allowed" : ""}${off ? " · not " + esc(L.co.join("/")) : ""}`)}
+        <span class="stepper sm"><button data-tbq="${c.i}|-1" ${q > 0 ? "" : "disabled"} aria-label="One fewer ${esc(c.n)}">−</button><output>${q}</output><button data-tbq="${c.i}|1" ${q < max ? "" : "disabled"} aria-label="One more ${esc(c.n)}">+</button></span></div>`;
+    };
+    const opts = `<optgroup label="Builds">${recentBuilds().map(x => { const XL = x.leader && BY.get(x.leader); return `<option value="b:${x.id}" ${target === "b:" + x.id ? "selected" : ""}>${esc(x.name)}${XL ? " · " + esc(XL.n) : ""} (${deckCount(x)}/50)</option>`; }).join("")}<option value="b:new" ${target === "b:new" ? "selected" : ""}>+ New deck</option></optgroup>
+      <optgroup label="Buy Lists">${S.wish.map(x => `<option value="w:${x.id}" ${target === "w:" + x.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}<option value="w:new" ${target === "w:new" ? "selected" : ""}>+ New Buy List</option></optgroup>
+      <optgroup label="Card Lists">${others().map(x => `<option value="l:${x.id}" ${target === "l:" + x.id ? "selected" : ""}>${esc(x.name)} (${x.items.length})</option>`).join("")}<option value="l:new" ${target === "l:new" ? "selected" : ""}>+ New list</option></optgroup>`;
+    const isNew = target.endsWith(":new"), w = bl(), where = d ? d.name : tl ? tl.name : w ? w.name : toList() ? "a new list" : toBuy() ? "a new Buy List" : "a new deck";
+    const sc = sheet(step === 1 ? `<div class="shead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">${esc(l.name.toUpperCase())}</span><h2 class="h2" style="margin:0">Add to…</h2></span><button class="btn sm x" data-tb="close" style="margin-left:auto">Cancel</button></div>
+        <select class="field" id="tbTo" aria-label="Add to">${opts}</select>
+        ${isNew ? `<input class="field" id="tbName" maxlength="40" placeholder="${esc(toList() ? "New list" : toBuy() ? "Buy List" : lead.v ? sugName(lead.v) : "New deck")}" value="${esc(name)}" aria-label="Name" style="margin-top:8px">` : `<p class="muted" style="font-size:13px;margin:6px 0 0">${d ? `${esc(d.name)} has ${deckCount(d)}/50 cards.` : w ? `Adds copies to buy on ${esc(w.name)}.` : `${esc(tl.name)} has ${tl.items.length} card${tl.items.length === 1 ? "" : "s"}. Add them all to merge the two lists.`}</p>`}
+        <div class="row" style="justify-content:space-between;margin:10px 0 4px"><b>${toList() ? "Which cards?" : "Which cards, how many?"}</b><span><button class="linkbtn" data-tb="all">All</button> · <button class="linkbtn" data-tb="none">None</button></span></div>
+        <div class="list newscroll">${rows.map(row).join("")}</div>
+        <button class="btn primary impgo" data-tb="send" ${nSend ? "" : "disabled"} style="width:100%;margin-top:10px">${nSend ? `Add ${nSend} card${nSend === 1 ? "" : "s"} to ${esc(where)}` : "Tick the cards to add"}</button>`
+      : `<div class="shead"><span><span class="mono muted" style="font-size:11px;letter-spacing:.08em">DONE</span><h2 class="h2" style="margin:0">Added ${result.n} card${result.n === 1 ? "" : "s"} to ${esc(result.where)}</h2></span></div>
+        <p style="margin:6px 0 12px">Keep ${result.keys.length === 1 ? "this card" : `these ${result.keys.length} cards`} on <b>${esc(l.name)}</b> too, or take ${result.keys.length === 1 ? "it" : "them"} off?</p>
+        <div class="choice"><button data-tb="keep"><b>Keep them on ${esc(l.name)}</b><span>This list stays as it is.</span></button>
+          ${result.all && result.list ? `<button data-tb="merge"><b>Delete ${esc(l.name)}</b><span>Every card is on ${esc(result.where)} now, so the two lists are merged. You can bring it back from Card Lists.</span></button>`
+            : `<button data-tb="remove"><b>Take them off ${esc(l.name)}</b><span>A Put them back button stays on the list in case you change your mind.</span></button>`}</div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" data-tb="open">Open ${esc(result.where)}</button></div>`, "Add to");
+    sc.addEventListener("click", e => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.tbq){ const [id, dq] = t.dataset.tbq.split("|"); qty[id] = Math.max(0, Math.min(room(groups.get(id)), qty[id] + +dq)); keep(draw); return; }
+      const a = t.dataset.tb; if (!a) return;
+      if (a === "close" || a === "keep"){ closeSheet(); if (a === "keep") toast(`Kept them on ${l.name}`); return; }
+      if (a === "all" || a === "none"){ for (const r of rows){ onList[r.c.i] = a === "all"; if (r.c.c !== "L" || toBuy()) qty[r.c.i] = a === "all" ? Math.max(1, qty[r.c.i]) : 0; } keep(draw); return; }
+      if (a === "send") return send();
+      if (a === "remove") return takeOff();
+      if (a === "merge") return mergeAway();
+      if (a === "open"){ closeSheet(); if (result.list){ openCL = result.id; clRename = clDel = false; renderLists(); window.scrollTo({top:0}); } else if (result.buy){ listTab = "wish"; openList = result.id; renameId = null; haveEdit = false; renderLists(); go("lists"); window.scrollTo({top:0}); } else { workOn(result.id); renderAll(); openBuild("list"); } return; }
+    });
+    sc.addEventListener("change", e => {
+      if (e.target.id === "tbTo"){ target = e.target.value; name = ""; draw(); }
+      else if (e.target.dataset.tbon){ const id = e.target.dataset.tbon; qty[id] = e.target.checked ? Math.max(1, qty[id]) : 0; keep(draw); }
+      else if (e.target.dataset.tbl){ onList[e.target.dataset.tbl] = e.target.checked; keep(draw); }
+      else if (e.target.dataset.tblead){ lead.v = e.target.checked ? e.target.dataset.tblead : null; keep(draw); }
+    });
+    sc.addEventListener("input", e => { if (e.target.id === "tbName") name = e.target.value; });
+  };
+  const keep = fn => { const sc = $(".newscroll"), y = sc ? sc.scrollTop : 0; fn(); const s2 = $(".newscroll"); if (s2) s2.scrollTop = y; };
+  const send = () => {
+    const keys = []; let n = 0;
+    if (toList()){
+      const tl = dl() || newCardList(name.trim() || "New list");
+      for (const r of rows){ if (!onList[r.c.i]) continue; for (const k of r.keys){ if (!tl.items.includes(k)) tl.items.push(k); keys.push(k); } n++; }
+      touchList(tl);
+      result = {id: tl.id, where: tl.name, n, keys, list: true, all: keys.length === l.items.length};
+    } else if (toBuy()){
+      const w = bl() || newBuyList(name.trim() || "Buy List", [], {}), nd = needOf(w);
+      for (const r of rows){ const q = qty[r.c.i]; if (!q) continue; nd[r.c.i] = (nd[r.c.i] || 0) + q; n += q; keys.push(...r.keys); }
+      save(); result = {id: w.id, where: w.name, n, keys, buy: true};
+    } else {
+      let d = dk();
+      if (!d) d = newBuild(lead.v, name.trim() || (lead.v ? sugName(lead.v) : "New deck"));
+      else if (lead.v && !d.leader) d.leader = lead.v;
+      if (lead.v && d.leader === lead.v){ keys.push(...groups.get(lead.v).keys); n++; }
+      for (const r of rows){ const q = qty[r.c.i]; if (r.c.c === "L" || !q) continue;
+        const cur = d.cards[r.c.i]?.q || 0, put = Math.min(q, limitFor(r.c) - cur); if (put <= 0) continue;
+        d.cards[r.c.i] = {q: cur + put, art: d.cards[r.c.i]?.art ?? r.art}; n += put; keys.push(...r.keys); }
+      touch(d); renderDecks();
+      result = {id: d.id, where: d.name, n, keys};
+    }
+    step = 2; draw();
+  };
+  const takeOff = () => {
+    const live = listById(l.id); if (!live){ closeSheet(); return; }
+    const items = []; live.items.forEach((k, i) => { if (result.keys.includes(k)) items.push([i, k]); });
+    live.items = live.items.filter(k => !result.keys.includes(k)); touchList(live);
+    clUndo = {lid: live.id, where: result.where, items};
+    closeSheet(); renderLists(); toast(`Took ${items.length} card${items.length === 1 ? "" : "s"} off ${live.name}`);
+  };
+  const mergeAway = () => {
+    const live = listById(l.id); if (!live){ closeSheet(); return; }
+    if (myShare(live)) stopShare(live, true);
+    S.clists = S.clists.filter(x => x !== live); (S.gone = S.gone || {})[live.id] = Date.now();
+    clUndo = {deleted: JSON.parse(JSON.stringify(live)), into: result.id, where: result.where};
+    openCL = result.id; clRename = clDel = false; save();
+    closeSheet(); renderLists(); window.scrollTo({top:0}); toast(`Merged ${live.name} into ${result.where}`);
+  };
+  draw();
+}
+function putBack(){
+  const u = clUndo; if (!u) return;
+  if (u.deleted){                                            // a merged list that was deleted: bring it back as it was
+    const l = Object.assign({}, u.deleted); delete l.share; l.updated = Date.now() + 1;
+    if (S.gone) delete S.gone[l.id];
+    if (!listById(l.id)) S.clists.unshift(l);
+    clUndo = null; save(); openCL = l.id; renderLists(); toast(`Brought back ${l.name}`); return;
+  }
+  const l = listById(u.lid); if (!l) return;
+  for (const [i, k] of u.items) if (!l.items.includes(k)) l.items.splice(Math.min(i, l.items.length), 0, k);
+  touchList(l); clUndo = null; renderLists(); toast(`Put ${u.items.length} card${u.items.length === 1 ? "" : "s"} back on ${l.name}`);
+}
 function renderLists(){
   const v = $("#v-lists");
   let body = "";
   if (listTab === "wish"){
     body = `<div style="margin-top:12px">${buyListsHTML()}</div>`;
   } else if (listTab === "want"){
-    body = `<p class="muted" style="font-size:13px;margin:12px 0">Cards you have your eye on, not tied to a build. Add them from any card's popup (Save to → Wish List). Any Buy List can include them too.</p>
-      ${S.want.length ? `<div class="out" id="wantTxt" style="max-height:120px">${esc(wantText())}</div><div class="row" style="margin:8px 0 12px"><button class="btn sm dark" data-wantcopy="1">Copy for friends</button><button class="btn sm primary" data-wantshare="1">${myShare() ? "Share link" : "Make a share link"}</button></div>` : ""}
-      ${myShare() ? `<div class="sharebox"><p>Friends can open <b>${esc(myName ? myName + "'s" : "your")} Wish List</b> with this link, no account needed. It updates when your list changes.</p><div class="out mono" id="wantLink">${esc(shareURL(myShare().id))}</div><button class="linkbtn" data-wantstop="1">Stop sharing</button></div>` : ""}
-      <div class="miniGrid grid" data-size="l">${S.want.map(k=>{ const v = vsplit(k), c = BY.get(v.id); return c?`<button class="tile" data-open="${v.id}" data-suf="${v.suf}">${faceHTML(c,v.suf)}</button>`:""; }).join("") || `<p class="muted" style="grid-column:1/-1">Empty. Open any card and tap Wish List.</p>`}</div>`;
+    body = `<div style="margin-top:12px">${cardListsHTML()}</div>`;
   } else if (listTab === "coll"){
     const q = collQ.toLowerCase();
     const ent = Object.entries(S.owned).map(([id,n])=>({c:BY.get(id), n})).filter(r=>r.c && (!q || r.c._name.includes(q) || r.c._id.includes(q))).sort((a,b)=>a.c._order-b.c._order);
@@ -2890,11 +3064,11 @@ function renderLists(){
       <div class="miniGrid grid" data-size="l">${S.treasure.map(k=>{ const v = vsplit(k), c = BY.get(v.id); return c?`<button class="tile" data-open="${v.id}" data-suf="${v.suf}">${faceHTML(c,v.suf)}</button>`:""; }).join("") || `<p class="muted" style="grid-column:1/-1">Empty. Tap “Save to ☆Treasure Box☆” in a card's popup to save it here.</p>`}</div>`;
   }
   v.innerHTML = `<h2 class="h2">Lists</h2>
-    <div class="seg full lt4" role="group" aria-label="List type" style="margin-top:10px"><button data-lt="wish" aria-pressed="${listTab==="wish"}">Buy Lists</button><button data-lt="want" aria-pressed="${listTab==="want"}">Wish List</button><button data-lt="box" aria-pressed="${listTab==="box"}">☆Treasure Box☆</button><button data-lt="coll" aria-pressed="${listTab==="coll"}">My Collection</button></div>${body}`;
+    <div class="seg full lt4" role="group" aria-label="List type" style="margin-top:10px"><button data-lt="wish" aria-pressed="${listTab==="wish"}">Buy Lists</button><button data-lt="want" aria-pressed="${listTab==="want"}">Card Lists</button><button data-lt="box" aria-pressed="${listTab==="box"}">☆Treasure Box☆</button><button data-lt="coll" aria-pressed="${listTab==="coll"}">My Collection</button></div>${body}`;
 }
 $("#v-lists").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.lt){ listTab = t.dataset.lt; openList = null; renderLists(); return; }
+  if (t.dataset.lt){ listTab = t.dataset.lt; openList = null; openCL = null; clRename = clDel = false; renderLists(); return; }
   if (t.dataset.open){ openCard(t.dataset.open, t.dataset.suf || "", renderLists); return; }
   if (t.dataset.wnew){ newOpen = !newOpen; newStep = 1; renderLists(); return; }
   if (t.dataset.wstep){ newStep = +t.dataset.wstep; if (newStep === 2) newHave = {}; renderLists(); return; }
@@ -2904,7 +3078,7 @@ $("#v-lists").addEventListener("click", e => {
     else { const w = S.wish.find(x => "w:" + x.id === key); if (w){ needOf(w); w.have[cid] = Math.max(0, (w.have[cid] || 0) + dlt); save(); } }
     renderLists(); window.scrollTo({top: y}); if ($(".newscroll")) $(".newscroll").scrollTop = sc; return; }
   if (t.dataset.wedit){ haveEdit = !haveEdit; renderLists(); return; }
-  if (t.dataset.wmake){ const ids = [...newSel].filter(x => x !== "want"); const w = makeBuyList(ids, newShare, newSel.has("want"), {...newHave});
+  if (t.dataset.wmake){ const ids = [...newSel].filter(x => !isCL(x)); const w = makeBuyList(ids, newShare, [...newSel].filter(isCL).map(x => x.slice(3)), {...newHave});
     newSel.clear(); newOpen = false; newShare = false; newStep = 1; newHave = {}; save(); openList = w.id; renderLists(); window.scrollTo({top:0}); toast(`Made “${w.name}” · ${leftOf(w).total} cards to buy`); return; }
   if (t.dataset.wopen){ openList = t.dataset.wopen; renameId = null; haveEdit = false; renderLists(); window.scrollTo({top:0}); return; }
   if (t.dataset.wback){ openList = null; renameId = null; renderLists(); return; }
@@ -2916,9 +3090,21 @@ $("#v-lists").addEventListener("click", e => {
   if (t.dataset.wpdf){ const w = S.wish.find(x => x.id === t.dataset.wpdf); if (w) printList(w); return; }
   if (t.dataset.wmode){ const [wid,m] = t.dataset.wmode.split("|"); S.wish.find(x=>x.id===wid).mode = m; save(); renderLists(); return; }
   if (t.dataset.wq){ const [wid,id,dlt] = t.dataset.wq.split("|"); const w = S.wish.find(x=>x.id===wid); w.items[id] = Math.max(0,(w.items[id]||0)+ +dlt); if (!w.items[id]) delete w.items[id]; save(); renderLists(); return; }
-  if (t.dataset.wantcopy){ copyText(wantText(), $("#wantTxt")); return; }
-  if (t.dataset.wantshare){ shareWish(); return; }
-  if (t.dataset.wantstop){ stopWishShare(); return; }
+  if (t.dataset.clnew){ askName("New card list", "New list").then(nm => { if (nm == null) return; const l = newCardList(nm); save(); openCL = l.id; clRename = clDel = false; renderLists(); window.scrollTo({top:0}); toast(`Made “${l.name}”. Open any card to add it.`); }); return; }
+  if (t.dataset.clopen){ openCL = t.dataset.clopen; clRename = clDel = false; renderLists(); window.scrollTo({top:0}); return; }
+  if (t.dataset.clback){ openCL = null; clRename = clDel = false; renderLists(); return; }
+  { const l = openCL && listById(openCL);
+    if (l && t.dataset.clren){ if (clRename){ const v = $("#clName").value.trim(); if (v && v !== l.name){ l.name = v; touchList(l); syncShares(); } clRename = false; } else clRename = true; renderLists(); if (clRename) $("#clName").focus(); return; }
+    if (l && t.dataset.clcopy){ copyText(listText(l), null); return; }
+    if (l && t.dataset.clshare){ shareList(l); return; }
+    if (l && t.dataset.cltob){ openAddTo(l); return; }
+  }
+  if (t.dataset.clundo){ putBack(); return; }
+  { const l = openCL && listById(openCL);
+    if (l && t.dataset.clstop){ stopShare(l); return; }
+    if (l && t.dataset.cldel){ if (!clDel){ clDel = true; renderLists(); return; }
+      if (myShare(l)) stopShare(l, true);
+      S.clists = S.clists.filter(x => x !== l); (S.gone = S.gone || {})[l.id] = Date.now(); openCL = null; clDel = false; save(); renderLists(); toast(`Deleted “${l.name}”`); return; } }
   if (t.dataset.wwant){ const w = S.wish.find(x=>x.id===t.dataset.wwant); w.incWant = !w.incWant; save(); renderLists(); return; }
   if (t.dataset.wcopy){ const w = S.wish.find(x=>x.id===t.dataset.wcopy); copyText(wishText(w), null); return; }
   if (t.dataset.wren){ if (renameId === t.dataset.wren){ const w = S.wish.find(x=>x.id===renameId); const v = $("#wName").value.trim(); if (v) w.name = v; renameId = null; save(); } else renameId = t.dataset.wren; renderLists(); return; }
@@ -2935,6 +3121,7 @@ $("#v-lists").addEventListener("change", e => {
   pickOpen.add(wid); save(); renderLists();
 });
 $("#v-lists").addEventListener("toggle", e => { const p = e.target.dataset && e.target.dataset.pick; if (p){ e.target.open ? pickOpen.add(p) : pickOpen.delete(p); } }, true);
+$("#v-lists").addEventListener("keydown", e => { if (e.target.id === "clName" && e.key === "Enter"){ e.preventDefault(); const b = $("[data-clren]"); b && b.click(); } });
 $("#v-lists").addEventListener("input", e => { if (e.target.id === "collQ"){ collQ = e.target.value; const pos = e.target.selectionStart; renderLists(); const i = $("#collQ"); i.focus(); i.setSelectionRange(pos,pos); } });
 
 /* ================= Battle Lab: card reader ================= */
@@ -3438,7 +3625,7 @@ const saveMeta = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syn
 function setSync(st){ sbState = st; const dot = $("#acctBtn .acdot"); if (dot){ dot.hidden = !sbUser; dot.classList.toggle("warn", st === "error"); } }
 function stHash(o){ const t = JSON.stringify(o); let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
 function cloudDirty(){ if (!sbUser || busy) return; if (!syncMeta.dirty && stHash(S) === syncMeta.hash) return; syncMeta.dirty = true; saveMeta(); clearTimeout(pushT); pushT = setTimeout(push, 1500); }
-const isBlank = st => !st || !st.decks || st.decks.every(d => d.sample) && !Object.keys(st.owned||{}).length && !(st.wish||[]).length && !(st.treasure||[]).length && !(st.want||[]).length;
+const isBlank = st => !st || !st.decks || st.decks.every(d => d.sample) && !Object.keys(st.owned||{}).length && !(st.wish||[]).length && !(st.treasure||[]).length && !(st.want||[]).length && !(st.clists||[]).some(l => (l.items||[]).length);
 function adopt(data, msg){ snapshot(true); busy = true; syncMeta.hash = stHash(data); saveMeta(); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){} if (msg) sessionStorage.setItem("bb.toast", msg); location.reload(); }
 async function push(){
   if (!sbUser || !sb || recovering || choicePending) return; clearTimeout(pushT);
@@ -3448,7 +3635,7 @@ async function push(){
     if (cur && syncMeta.at && cur.updated_at !== syncMeta.at && syncMeta.uid === sbUser.id){ return pull(); }   // another device saved first
     const {data, error} = await sb.from("user_state").upsert({user_id: sbUser.id, data: S}).select("updated_at").single();
     if (error) throw error;
-    syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: false, hash: stHash(S), wsh: syncMeta.wsh}; saveMeta(); setSync("ok"); syncWishShare();
+    syncMeta = {uid: sbUser.id, at: data.updated_at, dirty: false, hash: stHash(S), wsh: syncMeta.wsh}; saveMeta(); setSync("ok"); syncShares();
   } catch(e){ setSync("error"); clearTimeout(pushT); pushT = setTimeout(push, 20000); }
 }
 async function pull(){
@@ -3472,7 +3659,9 @@ async function pull(){
 }
 // Combine two saves: builds by id (newer edit wins, deleted stays deleted), the higher owned count per card,
 // lists and Treasure Box by id, pools and favorites merged; this device's settings win.
+// Card Lists by id: the newer edit of each list wins (so removed cards stay removed), deleted lists stay deleted.
 function combine(a, b){
+  migrateLists(a); migrateLists(b);
   const gone = Object.assign({}, b.gone||{}, a.gone||{});
   const byId = new Map();
   for (const d of [...(b.decks||[]), ...(a.decks||[])]){ if ((gone[d.id] && gone[d.id] >= (d.updated||0)) || d.sample) continue; const o = byId.get(d.id); if (!o || (d.updated||0) >= (o.updated||0)) byId.set(d.id, d); }
@@ -3482,8 +3671,17 @@ function combine(a, b){
   const decks = [...byId.values()];
   return Object.assign({}, b, a, {decks: decks.length ? decks : (a.decks||[]), owned, gone, pools,
     junk: union(a.junk, b.junk, "id").filter(j => !byId.has(j.id)),
-    want: [...new Set([...(a.want||[]), ...(b.want||[])])],
+    clists: combineLists(a.clists, b.clists, gone),
     wish: union(a.wish, b.wish, "id"), treasure: union(a.treasure, b.treasure), favLeaders: [...new Set([...(a.favLeaders||[]), ...(b.favLeaders||[])])]});
+}
+function combineLists(a, b, gone){
+  const m = new Map();
+  for (const l of [...(b||[]), ...(a||[])]){
+    if (gone[l.id] && gone[l.id] >= (l.updated||0)) continue;
+    const o = m.get(l.id); if (!o || (l.updated||0) >= (o.updated||0)) m.set(l.id, l);
+  }
+  const order = [...(a||[]), ...(b||[])].map(l => l.id);
+  return [...m.values()].sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id));
 }
 function askCombine(row){
   const names = ds => { const n = (ds||[]).filter(d=>!d.sample).map(d => esc(d.name)); return n.length ? n.join(", ") : "nothing yet"; };
@@ -3549,7 +3747,7 @@ async function loadProfile(){
     myName = p.data ? p.data.username : null; isAdmin = !!(a.data); profileLoaded = true;
     if ($("#acMark")) openAccount(acLast[0], acLast[1]);
     else if (!myName && !askedName && !$("#layer").innerHTML.trim()){ askedName = true; openAccount("Pick a username. Friends see it on lists you share, and you can sign in with it."); }
-    renderLists(); syncWishShare();
+    renderLists(); syncShares();
   } catch(e){}
 }
 async function nameFree(n){ if (!UNAME_RX.test(n)) return false; try { const {data, error} = await sb.rpc("username_available", {name: n}); return error ? null : !!data; } catch(e){ return null; } }
@@ -3569,7 +3767,7 @@ async function saveName(n){
   if (!(myName && n.toLowerCase() === myName.toLowerCase())){ const ok = await nameFree(n); if (ok === false) throw new Error(`“${n}” is taken. Try another.`); }
   const {error} = await sb.from("profiles").upsert({user_id: sbUser.id, username: n, updated_at: new Date().toISOString()});
   if (error) throw new Error(/duplicate|unique/i.test(error.message) ? `“${n}” is taken. Try another.` : "Couldn't save your username. Try again.");
-  myName = n; syncMeta.wsh = null; saveMeta(); syncWishShare(); renderLists();
+  myName = n; syncMeta.wsh = null; saveMeta(); syncShares(); renderLists();
 }
 // The "account" server function: username sign-in, forgot password, admin tools.
 async function callAccount(body){
@@ -3719,37 +3917,47 @@ function drawAdmin(loading){
     } catch(err){ admMsg = err.message; admBad = true; drawAdmin(false); }
   });
 }
-/* ----- Share your Wish List: a link friends can open without an account ----- */
+/* ----- Share a Card List: a link friends can open without an account ----- */
+// Each shared list has its own row in shared_lists (l.share = {id, owner}). The old Wish List link kept its ID,
+// so links sent before Card Lists still open.
 function shareURL(id){ return location.origin + location.pathname + "#share=" + id; }
-function myShare(){ return S.wishShare && sbUser && S.wishShare.owner === sbUser.id ? S.wishShare : null; }
-async function syncWishShare(force){
-  const ws = myShare(); if (!sb || !ws || !myName) return false;
-  const payload = {title: `${myName}'s Wish List`, items: S.want || []}, h = stHash(payload);
-  if (!force && h === syncMeta.wsh) return true;
-  const {error} = await sb.from("shared_lists").upsert({id: ws.id, kind: "wish", title: payload.title, items: payload.items, updated_at: new Date().toISOString()});
-  if (!error){ syncMeta.wsh = h; saveMeta(); }
-  return !error;
+function myShare(l){ return l && l.share && sbUser && l.share.owner === sbUser.id ? l.share : null; }
+const shareTitle = l => `${myName}'s ${l.name}`;
+async function syncShares(force){
+  if (!sb || !sbUser || !myName) return false;
+  const hs = syncMeta.wsh && typeof syncMeta.wsh === "object" ? syncMeta.wsh : {};
+  let ok = true;
+  for (const l of S.clists){
+    const ws = myShare(l); if (!ws) continue;
+    const payload = {title: shareTitle(l), items: l.items}, h = stHash(payload);
+    if (force !== true && force !== l.id && h === hs[ws.id]) continue;
+    const {error} = await sb.from("shared_lists").upsert({id: ws.id, kind: "wish", title: payload.title, items: payload.items, updated_at: new Date().toISOString()});
+    if (error) ok = false; else hs[ws.id] = h;
+  }
+  syncMeta.wsh = hs; saveMeta(); return ok;
 }
-async function shareWish(){
+async function shareList(l){
   if (!sb){ toast("Sharing works in the installed app."); return; }
-  if (!sbUser){ openAccount("Sign in to share your Wish List. Friends don't need an account to open it."); return; }
-  if (!myName){ openAccount("Pick a username first. Your shared list is called “<username>'s Wish List”."); return; }
-  const ws = myShare();
+  if (!sbUser){ openAccount("Sign in to share a list. Friends don't need an account to open it."); return; }
+  if (!myName){ openAccount("Pick a username first. Your shared list is called “<username>'s " + l.name + "”."); return; }
+  const ws = myShare(l);
   if (ws){                                   // link already made: share right away (phones need the tap for this)
-    syncWishShare(); const url = shareURL(ws.id);
-    if (matchMedia("(pointer:coarse)").matches && navigator.share){ try { await navigator.share({title: `${myName}'s Wish List`, url}); return; } catch(e){ if (e && e.name === "AbortError") return; } }
-    copyText(url, $("#wantLink")); return;
+    syncShares(); const url = shareURL(ws.id);
+    if (matchMedia("(pointer:coarse)").matches && navigator.share){ try { await navigator.share({title: shareTitle(l), url}); return; } catch(e){ if (e && e.name === "AbortError") return; } }
+    copyText(url, $("#clLink")); return;
   }
   const a = new Uint32Array(10); crypto.getRandomValues(a); const A = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  S.wishShare = {id: [...a].map(x => A[x % A.length]).join(""), owner: sbUser.id}; save();
-  if (await syncWishShare(true)){ renderLists(); toast("Link ready. Tap Share link to send it."); }
-  else { S.wishShare = null; save(); renderLists(); toast("Couldn't make the link. Try again."); }
+  l.share = {id: [...a].map(x => A[x % A.length]).join(""), owner: sbUser.id}; touchList(l);
+  if (await syncShares(l.id)){ renderLists(); toast("Link ready. Tap Share link to send it."); }
+  else { delete l.share; touchList(l); renderLists(); toast("Couldn't make the link. Try again."); }
 }
-async function stopWishShare(){
-  const ws = myShare(); if (!ws) return;
+async function stopShare(l, quiet){
+  const ws = myShare(l); if (!ws) return;
   const {error} = await sb.from("shared_lists").delete().eq("id", ws.id);
-  if (error){ toast("Couldn't stop sharing. Try again."); return; }
-  S.wishShare = null; syncMeta.wsh = null; saveMeta(); save(); renderLists(); toast("Your Wish List link is turned off");
+  if (error){ if (!quiet) toast("Couldn't stop sharing. Try again."); return; }
+  if (syncMeta.wsh && typeof syncMeta.wsh === "object"){ delete syncMeta.wsh[ws.id]; saveMeta(); }
+  if (listById(l.id)){ delete l.share; touchList(l); }
+  if (!quiet){ renderLists(); toast(`The link for ${l.name} is turned off`); }
 }
 async function openShared(id){
   if (!/^[A-Za-z0-9]{6,20}$/.test(id)) return;
@@ -3762,12 +3970,16 @@ async function openShared(id){
   const keys = (row.items || []).filter(k => typeof k === "string" && BY.get(vsplit(k).id));
   const text = row.title + "\n" + keys.map(k => { const v = vsplit(k), c = BY.get(v.id); return `${c.i} ${c.n}${v.suf ? ` (${vname(c, v.suf)})` : ""}`; }).join("\n");
   const sc = wire(sheet(head(esc(row.title)) + `<p class="muted" style="font-size:13px;margin:0 0 10px">${keys.length} card${keys.length === 1 ? "" : "s"} · updated ${new Date(row.updated_at).toLocaleDateString([], {month:"short", day:"numeric", year:"numeric"})}</p>
-    <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn sm dark" data-sh="copy">Copy card list</button><button class="btn sm" data-sh="add">Add these to my Wish List</button></div>
+    <div class="row" style="gap:8px;margin-bottom:12px"><button class="btn sm dark" data-sh="copy">Copy card list</button><button class="btn sm" data-sh="add">Save as my list</button></div>
     <div class="miniGrid grid" data-size="l">${keys.map(k => { const v = vsplit(k), c = BY.get(v.id); return `<div class="tile" aria-label="${esc(c.n)}">${faceHTML(c, v.suf)}</div>`; }).join("") || `<p class="muted" style="grid-column:1/-1">This list is empty right now.</p>`}</div>`, "Shared list"));
   sc.addEventListener("click", e => { const t = e.target.closest("[data-sh]"); if (!t) return;
     if (t.dataset.sh === "close") closeSheet();
     else if (t.dataset.sh === "copy") copyText(text, null);
-    else if (t.dataset.sh === "add"){ const before = S.want.length; for (const k of keys) if (!S.want.includes(k)) S.want.push(k); save(); renderLists(); toast(S.want.length > before ? `Added ${S.want.length - before} card${S.want.length - before === 1 ? "" : "s"} to your Wish List` : "You already have all of these"); }
+    else if (t.dataset.sh === "add"){
+      let l = S.clists.find(x => x.from === id && !myShare(x)), added = 0;
+      if (!l){ l = newCardList(row.title); l.from = id; }
+      for (const k of keys) if (!l.items.includes(k)){ l.items.push(k); added++; }
+      touchList(l); renderLists(); toast(added ? `Saved ${added} card${added === 1 ? "" : "s"} to “${l.name}” in Card Lists` : "You already have all of these"); }
   });
 }
 function loadSupabase(){
