@@ -62,7 +62,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -70,7 +71,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -78,14 +80,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-038",
       "name": "Boa Hancock",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -93,14 +97,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-042",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -108,7 +114,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -116,7 +123,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -124,7 +132,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -132,14 +141,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-040",
       "name": "Kuzan",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -147,7 +158,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-002",
@@ -155,14 +167,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-040",
       "name": "Jinbe",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -170,7 +184,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -178,14 +193,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-039",
       "name": "Rebecca",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -193,21 +210,24 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-041",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-039",
       "name": "Rocks.D.Xebec",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -215,14 +235,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-041",
       "name": "Ms. All Sunday",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST12-001",
@@ -230,7 +252,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -238,14 +261,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST22-001",
       "name": "Ace & Newgate",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB01-021",
@@ -253,7 +278,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -261,14 +287,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "P-047",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -276,7 +304,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -285,7 +314,8 @@
       "name": "Donquixote Doflamingo",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-061",
@@ -293,7 +323,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -301,7 +332,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -309,14 +341,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-049",
       "name": "Emporio.Ivankov",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -324,7 +358,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -332,7 +367,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -340,14 +376,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST03-001",
       "name": "Crocodile",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -443,7 +481,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -451,7 +490,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -459,14 +499,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -474,7 +516,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -482,7 +525,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -490,7 +534,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -498,7 +543,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -506,7 +552,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -514,7 +561,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -522,14 +570,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -537,7 +587,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -545,7 +596,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -553,35 +605,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -589,7 +646,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -597,7 +655,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -605,7 +664,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -613,7 +673,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -621,7 +682,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -629,7 +691,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -639,7 +702,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -647,21 +711,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -669,14 +736,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -684,7 +753,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -692,21 +762,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -798,7 +871,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -806,7 +880,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-021",
@@ -814,21 +889,24 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-080",
       "name": "Gecko Moria",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-079",
       "name": "Rob Lucci",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -836,7 +914,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-061",
@@ -844,14 +923,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-081",
       "name": "Marshall.D.Teach",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -859,7 +940,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -867,7 +949,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-081",
@@ -875,7 +958,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-004",
@@ -883,21 +967,24 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-079",
       "name": "Imu",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-079",
       "name": "Crocodile",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-080",
@@ -905,7 +992,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-022",
@@ -913,14 +1001,16 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-079",
       "name": "Yamato",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-080",
@@ -928,14 +1018,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-079",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -943,7 +1035,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-079",
@@ -951,7 +1044,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST13-003",
@@ -959,14 +1053,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST14-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-040",
@@ -974,7 +1070,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -982,7 +1079,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -992,7 +1090,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -1000,21 +1099,24 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-093",
       "name": "Smoker",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-076",
       "name": "Rob Lucci",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-077",
@@ -1022,7 +1124,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-020",
@@ -1030,7 +1133,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -1038,21 +1142,24 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST06-001",
       "name": "Sakazuki",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST08-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -1145,7 +1252,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -1153,7 +1261,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -1161,14 +1270,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -1176,7 +1287,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -1184,14 +1296,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -1199,7 +1313,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -1207,7 +1322,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -1215,7 +1331,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -1223,14 +1340,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -1238,7 +1357,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -1246,7 +1366,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -1254,7 +1375,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -1262,14 +1384,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -1277,7 +1401,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -1285,21 +1410,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -1307,7 +1435,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -1315,7 +1444,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -1323,7 +1453,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -1331,14 +1462,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -1346,7 +1479,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -1354,7 +1488,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -1362,7 +1497,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -1370,14 +1506,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -1386,7 +1524,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -1394,7 +1533,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -1402,14 +1542,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -1417,14 +1559,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -1432,21 +1576,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -1544,14 +1691,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-020",
       "name": "Hody Jones",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-021",
@@ -1559,7 +1708,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-022",
@@ -1567,14 +1717,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-019",
       "name": "Jewelry Bonney",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -1582,14 +1734,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-021",
       "name": "Carrot",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -1597,7 +1751,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -1605,7 +1760,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-022",
@@ -1613,14 +1769,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-021",
       "name": "Jinbe",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-022",
@@ -1628,14 +1786,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-020",
       "name": "Roronoa Zoro",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -1643,7 +1803,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -1651,7 +1812,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-022",
@@ -1659,7 +1821,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -1667,14 +1830,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-020",
       "name": "Shanks",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -1682,21 +1847,24 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-022",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST11-001",
       "name": "Uta",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST12-001",
@@ -1704,7 +1872,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST30-001",
@@ -1712,7 +1881,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -1720,7 +1890,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -1728,7 +1899,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB05-010",
@@ -1736,7 +1908,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 5
      }
     ],
     "extraOnly": [
@@ -1746,7 +1919,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -1754,21 +1928,24 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-031",
       "name": "Kouzuki Oden",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-025",
       "name": "Kin'emon",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -1776,14 +1953,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-021",
       "name": "Kuro",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-022",
@@ -1791,7 +1970,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -1799,7 +1979,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-020",
@@ -1807,14 +1988,16 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST02-001",
       "name": "Eustass\"Captain\"Kid",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -1907,14 +2090,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-098",
       "name": "Enel",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-022",
@@ -1922,14 +2107,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-097",
       "name": "Vegapunk",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -1937,14 +2124,16 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-098",
       "name": "Kalgara",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-062",
@@ -1952,7 +2141,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-022",
@@ -1960,14 +2150,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-099",
       "name": "Eustass\"Captain\"Kid",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-022",
@@ -1975,7 +2167,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -1983,7 +2176,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -1991,7 +2185,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-081",
@@ -1999,14 +2194,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-100",
       "name": "Jewelry Bonney",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -2014,7 +2211,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-080",
@@ -2022,14 +2220,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-098",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-080",
@@ -2037,14 +2237,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-099",
       "name": "Charlotte Linlin",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-079",
@@ -2052,7 +2254,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST13-001",
@@ -2060,7 +2263,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -2068,7 +2272,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-003",
@@ -2076,14 +2281,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST29-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB01-040",
@@ -2091,7 +2298,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB04-001",
@@ -2099,7 +2307,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB05-010",
@@ -2107,7 +2316,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 5
      }
     ],
     "extraOnly": [
@@ -2117,7 +2327,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-077",
@@ -2125,14 +2336,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-099",
       "name": "Charlotte Katakuri",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -2140,7 +2353,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -2148,21 +2362,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST07-001",
       "name": "Charlotte Linlin",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST09-001",
       "name": "Yamato",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -2268,7 +2485,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -2276,7 +2494,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -2284,14 +2503,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -2299,7 +2520,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -2307,14 +2529,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -2322,7 +2546,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -2330,7 +2555,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -2338,7 +2564,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -2346,14 +2573,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -2361,7 +2590,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -2369,7 +2599,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -2377,7 +2608,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -2385,14 +2617,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -2400,7 +2634,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -2408,21 +2643,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -2430,7 +2668,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -2438,7 +2677,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -2446,7 +2686,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -2454,14 +2695,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -2469,7 +2712,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -2477,7 +2721,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -2485,7 +2730,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -2493,14 +2739,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -2509,7 +2757,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -2517,7 +2766,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -2525,14 +2775,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -2540,14 +2792,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -2555,21 +2809,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -2744,7 +3001,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -2752,7 +3010,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -2760,14 +3019,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -2775,7 +3036,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -2783,14 +3045,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -2798,7 +3062,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -2806,7 +3071,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -2814,7 +3080,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -2822,14 +3089,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -2837,7 +3106,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -2845,7 +3115,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -2853,7 +3124,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -2861,14 +3133,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -2876,7 +3150,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -2884,21 +3159,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -2906,7 +3184,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -2914,7 +3193,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -2922,7 +3202,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -2930,14 +3211,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -2945,7 +3228,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -2953,7 +3237,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -2961,7 +3246,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -2969,14 +3255,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -2985,7 +3273,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -2993,7 +3282,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -3001,14 +3291,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -3016,14 +3308,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -3031,21 +3325,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ]
    }
@@ -3110,7 +3407,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -3118,7 +3416,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -3126,14 +3425,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -3141,7 +3442,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -3149,14 +3451,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -3164,7 +3468,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -3172,7 +3477,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -3180,7 +3486,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -3188,14 +3495,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -3203,7 +3512,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -3211,7 +3521,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -3219,7 +3530,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -3227,14 +3539,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -3242,7 +3556,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -3250,21 +3565,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -3272,7 +3590,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -3280,7 +3599,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -3288,7 +3608,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -3296,14 +3617,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -3311,7 +3634,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -3319,7 +3643,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -3327,7 +3652,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -3335,14 +3661,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -3351,7 +3679,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -3359,7 +3688,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -3367,14 +3697,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -3382,14 +3714,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -3397,21 +3731,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -3612,7 +3949,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -3620,7 +3958,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -3628,14 +3967,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -3643,7 +3984,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -3651,14 +3993,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -3666,7 +4010,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -3674,7 +4019,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -3682,7 +4028,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -3690,14 +4037,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -3705,7 +4054,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -3713,7 +4063,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -3721,7 +4072,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -3729,14 +4081,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -3744,7 +4098,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -3752,21 +4107,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -3774,7 +4132,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -3782,7 +4141,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -3790,7 +4150,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -3798,14 +4159,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -3813,7 +4176,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -3821,7 +4185,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -3829,7 +4194,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -3837,14 +4203,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -3853,7 +4221,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -3861,7 +4230,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -3869,14 +4239,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -3884,14 +4256,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -3899,21 +4273,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -4102,7 +4479,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -4110,7 +4488,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -4118,14 +4497,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -4133,7 +4514,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -4141,7 +4523,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -4149,7 +4532,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -4157,7 +4541,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -4165,7 +4550,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -4173,7 +4559,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -4181,14 +4568,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -4196,7 +4585,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -4204,7 +4594,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -4212,35 +4603,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -4248,7 +4644,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -4256,7 +4653,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -4264,7 +4662,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -4272,7 +4671,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -4280,7 +4680,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -4288,7 +4689,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -4298,7 +4700,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -4306,21 +4709,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -4328,14 +4734,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -4343,7 +4751,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -4351,21 +4760,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -4470,7 +4882,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -4478,7 +4891,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -4486,14 +4900,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -4501,7 +4917,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -4509,7 +4926,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -4517,7 +4935,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -4525,7 +4944,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -4533,7 +4953,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -4541,7 +4962,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -4549,14 +4971,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -4564,7 +4988,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -4572,7 +4997,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -4580,35 +5006,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -4616,7 +5047,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -4624,7 +5056,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -4632,7 +5065,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -4640,7 +5074,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -4648,7 +5083,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -4656,7 +5092,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -4666,7 +5103,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -4674,21 +5112,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -4696,14 +5137,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -4711,7 +5154,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -4719,21 +5163,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -4992,7 +5439,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -5000,7 +5448,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -5008,14 +5457,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -5023,7 +5474,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -5031,7 +5483,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -5039,7 +5492,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -5047,7 +5501,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -5055,7 +5510,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -5063,7 +5519,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -5071,14 +5528,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -5086,7 +5545,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -5094,7 +5554,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -5102,35 +5563,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -5138,7 +5604,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -5146,7 +5613,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -5154,7 +5622,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -5162,7 +5631,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -5170,7 +5640,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -5178,7 +5649,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -5188,7 +5660,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -5196,21 +5669,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -5218,14 +5694,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -5233,7 +5711,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -5241,21 +5720,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -5514,7 +5996,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -5522,7 +6005,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -5530,14 +6014,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -5545,7 +6031,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -5553,7 +6040,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -5561,7 +6049,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -5569,7 +6058,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -5577,7 +6067,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -5585,7 +6076,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -5593,14 +6085,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -5608,7 +6102,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -5616,7 +6111,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -5624,35 +6120,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -5660,7 +6161,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -5668,7 +6170,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -5676,7 +6179,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -5684,7 +6188,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -5692,7 +6197,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -5700,7 +6206,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -5710,7 +6217,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -5718,21 +6226,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -5740,14 +6251,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -5755,7 +6268,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -5763,21 +6277,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -6002,7 +6519,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -6010,7 +6528,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -6018,14 +6537,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -6033,7 +6554,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -6041,7 +6563,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -6049,7 +6572,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -6057,7 +6581,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -6065,7 +6590,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -6073,7 +6599,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -6081,14 +6608,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -6096,7 +6625,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -6104,7 +6634,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -6112,35 +6643,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -6148,7 +6684,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -6156,7 +6693,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -6164,7 +6702,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -6172,7 +6711,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -6180,7 +6720,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -6188,7 +6729,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -6198,7 +6740,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -6206,21 +6749,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -6228,14 +6774,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -6243,7 +6791,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -6251,21 +6800,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ]
    }
@@ -6329,7 +6881,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -6337,7 +6890,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -6345,14 +6899,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -6360,7 +6916,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -6368,7 +6925,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -6376,7 +6934,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -6384,7 +6943,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -6392,7 +6952,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -6400,7 +6961,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -6408,14 +6970,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -6423,7 +6987,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -6431,7 +6996,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -6439,35 +7005,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -6475,7 +7046,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -6483,7 +7055,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -6491,7 +7064,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -6499,7 +7073,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -6507,7 +7082,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -6515,7 +7091,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -6525,7 +7102,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -6533,21 +7111,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -6555,14 +7136,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -6570,7 +7153,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -6578,21 +7162,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -6690,7 +7277,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -6698,7 +7286,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-021",
@@ -6706,21 +7295,24 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-080",
       "name": "Gecko Moria",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-079",
       "name": "Rob Lucci",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -6728,7 +7320,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-061",
@@ -6736,14 +7329,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-081",
       "name": "Marshall.D.Teach",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -6751,7 +7346,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -6759,7 +7355,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-081",
@@ -6767,7 +7364,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-004",
@@ -6775,21 +7373,24 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-079",
       "name": "Imu",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-079",
       "name": "Crocodile",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-080",
@@ -6797,7 +7398,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-022",
@@ -6805,14 +7407,16 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-079",
       "name": "Yamato",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-080",
@@ -6820,14 +7424,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-079",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -6835,7 +7441,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-079",
@@ -6843,7 +7450,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST13-003",
@@ -6851,14 +7459,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST14-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-040",
@@ -6866,7 +7476,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -6874,7 +7485,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -6884,7 +7496,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -6892,21 +7505,24 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-093",
       "name": "Smoker",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-076",
       "name": "Rob Lucci",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-077",
@@ -6914,7 +7530,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-020",
@@ -6922,7 +7539,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -6930,21 +7548,24 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST06-001",
       "name": "Sakazuki",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST08-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Black"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -7037,7 +7658,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -7045,7 +7667,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -7053,14 +7676,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -7068,7 +7693,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -7076,14 +7702,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -7091,7 +7719,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -7099,7 +7728,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -7107,7 +7737,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -7115,14 +7746,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -7130,7 +7763,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -7138,7 +7772,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -7146,7 +7781,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -7154,14 +7790,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -7169,7 +7807,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -7177,21 +7816,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -7199,7 +7841,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -7207,7 +7850,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -7215,7 +7859,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -7223,14 +7868,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -7238,7 +7885,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -7246,7 +7894,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -7254,7 +7903,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -7262,14 +7912,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -7278,7 +7930,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -7286,7 +7939,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -7294,14 +7948,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -7309,14 +7965,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -7324,21 +7982,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -7436,14 +8097,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-020",
       "name": "Hody Jones",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-021",
@@ -7451,7 +8114,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-022",
@@ -7459,14 +8123,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-019",
       "name": "Jewelry Bonney",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -7474,14 +8140,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-021",
       "name": "Carrot",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -7489,7 +8157,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -7497,7 +8166,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-022",
@@ -7505,14 +8175,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-021",
       "name": "Jinbe",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-022",
@@ -7520,14 +8192,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-020",
       "name": "Roronoa Zoro",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -7535,7 +8209,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -7543,7 +8218,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-022",
@@ -7551,7 +8227,8 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -7559,14 +8236,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-020",
       "name": "Shanks",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -7574,21 +8253,24 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-022",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST11-001",
       "name": "Uta",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST12-001",
@@ -7596,7 +8278,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST30-001",
@@ -7604,7 +8287,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -7612,7 +8296,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -7620,7 +8305,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB05-010",
@@ -7628,7 +8314,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 5
      }
     ],
     "extraOnly": [
@@ -7638,7 +8325,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -7646,21 +8334,24 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-031",
       "name": "Kouzuki Oden",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-025",
       "name": "Kin'emon",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -7668,14 +8359,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-021",
       "name": "Kuro",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-022",
@@ -7683,7 +8376,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -7691,7 +8385,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-020",
@@ -7699,14 +8394,16 @@
       "colors": [
        "Green",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST02-001",
       "name": "Eustass\"Captain\"Kid",
       "colors": [
        "Green"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -7813,7 +8510,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -7821,7 +8519,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -7829,14 +8528,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-038",
       "name": "Boa Hancock",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -7844,14 +8545,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-042",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -7859,7 +8562,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -7867,7 +8571,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -7875,7 +8580,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -7883,14 +8589,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-040",
       "name": "Kuzan",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -7898,7 +8606,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-002",
@@ -7906,14 +8615,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-040",
       "name": "Jinbe",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -7921,7 +8632,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -7929,14 +8641,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-039",
       "name": "Rebecca",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -7944,21 +8658,24 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-041",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-039",
       "name": "Rocks.D.Xebec",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -7966,14 +8683,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-041",
       "name": "Ms. All Sunday",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST12-001",
@@ -7981,7 +8700,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -7989,14 +8709,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST22-001",
       "name": "Ace & Newgate",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB01-021",
@@ -8004,7 +8726,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -8012,14 +8735,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "P-047",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -8027,7 +8752,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -8036,7 +8762,8 @@
       "name": "Donquixote Doflamingo",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-061",
@@ -8044,7 +8771,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -8052,7 +8780,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -8060,14 +8789,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-049",
       "name": "Emporio.Ivankov",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -8075,7 +8806,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -8083,7 +8815,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -8091,14 +8824,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST03-001",
       "name": "Crocodile",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -8758,7 +9493,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -8766,7 +9502,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -8774,14 +9511,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-038",
       "name": "Boa Hancock",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -8789,14 +9528,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-042",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -8804,7 +9545,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -8812,7 +9554,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -8820,7 +9563,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -8828,14 +9572,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-040",
       "name": "Kuzan",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -8843,7 +9589,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-002",
@@ -8851,14 +9598,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-040",
       "name": "Jinbe",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -8866,7 +9615,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -8874,14 +9624,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-039",
       "name": "Rebecca",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -8889,21 +9641,24 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-041",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-039",
       "name": "Rocks.D.Xebec",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -8911,14 +9666,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-041",
       "name": "Ms. All Sunday",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST12-001",
@@ -8926,7 +9683,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -8934,14 +9692,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST22-001",
       "name": "Ace & Newgate",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB01-021",
@@ -8949,7 +9709,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -8957,14 +9718,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "P-047",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -8972,7 +9735,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -8981,7 +9745,8 @@
       "name": "Donquixote Doflamingo",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-061",
@@ -8989,7 +9754,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -8997,7 +9763,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -9005,14 +9772,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-049",
       "name": "Emporio.Ivankov",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -9020,7 +9789,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -9028,7 +9798,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -9036,14 +9807,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST03-001",
       "name": "Crocodile",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -9695,7 +10468,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -9703,7 +10477,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -9711,14 +10486,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -9726,7 +10503,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -9734,7 +10512,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -9742,7 +10521,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -9750,7 +10530,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -9758,7 +10539,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -9766,7 +10548,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -9774,14 +10557,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -9789,7 +10574,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -9797,7 +10583,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -9805,35 +10592,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -9841,7 +10633,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -9849,7 +10642,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -9857,7 +10651,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -9865,7 +10660,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -9873,7 +10669,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -9881,7 +10678,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -9891,7 +10689,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -9899,21 +10698,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -9921,14 +10723,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -9936,7 +10740,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -9944,21 +10749,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -10051,7 +10859,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-041",
@@ -10059,7 +10868,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -10067,14 +10877,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-038",
       "name": "Boa Hancock",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -10082,14 +10894,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-042",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -10097,7 +10911,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-042",
@@ -10105,7 +10920,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -10113,7 +10929,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -10121,14 +10938,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-040",
       "name": "Kuzan",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -10136,7 +10955,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-002",
@@ -10144,14 +10964,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-040",
       "name": "Jinbe",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -10159,7 +10981,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -10167,14 +10990,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-039",
       "name": "Rebecca",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-022",
@@ -10182,21 +11007,24 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP16-041",
       "name": "Buggy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-039",
       "name": "Rocks.D.Xebec",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -10204,14 +11032,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-041",
       "name": "Ms. All Sunday",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST12-001",
@@ -10219,7 +11049,8 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -10227,14 +11058,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST22-001",
       "name": "Ace & Newgate",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "EB01-021",
@@ -10242,7 +11075,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -10250,14 +11084,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "P-047",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "P-076",
@@ -10265,7 +11101,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 2
      }
     ],
     "extraOnly": [
@@ -10274,7 +11111,8 @@
       "name": "Donquixote Doflamingo",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-061",
@@ -10282,7 +11120,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -10290,7 +11129,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-026",
@@ -10298,14 +11138,16 @@
       "colors": [
        "Green",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-049",
       "name": "Emporio.Ivankov",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -10313,7 +11155,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-039",
@@ -10321,7 +11164,8 @@
       "colors": [
        "Blue",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -10329,14 +11173,16 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST03-001",
       "name": "Crocodile",
       "colors": [
        "Blue"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -10438,14 +11284,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-098",
       "name": "Enel",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-022",
@@ -10453,14 +11301,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-097",
       "name": "Vegapunk",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -10468,14 +11318,16 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-098",
       "name": "Kalgara",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-062",
@@ -10483,7 +11335,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-022",
@@ -10491,14 +11344,16 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-099",
       "name": "Eustass\"Captain\"Kid",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-022",
@@ -10506,7 +11361,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-041",
@@ -10514,7 +11370,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -10522,7 +11379,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-081",
@@ -10530,14 +11388,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-100",
       "name": "Jewelry Bonney",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-041",
@@ -10545,7 +11405,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-080",
@@ -10553,14 +11414,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-098",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-080",
@@ -10568,14 +11431,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-099",
       "name": "Charlotte Linlin",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-079",
@@ -10583,7 +11448,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST13-001",
@@ -10591,7 +11457,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-002",
@@ -10599,7 +11466,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-003",
@@ -10607,14 +11475,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST29-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB01-040",
@@ -10622,7 +11492,8 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB04-001",
@@ -10630,7 +11501,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB05-010",
@@ -10638,7 +11510,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 5
      }
     ],
     "extraOnly": [
@@ -10648,7 +11521,8 @@
       "colors": [
        "Green",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-077",
@@ -10656,14 +11530,16 @@
       "colors": [
        "Black",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-099",
       "name": "Charlotte Katakuri",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-040",
@@ -10671,7 +11547,8 @@
       "colors": [
        "Blue",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -10679,21 +11556,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST07-001",
       "name": "Charlotte Linlin",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST09-001",
       "name": "Yamato",
       "colors": [
        "Yellow"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -10799,7 +11679,8 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP05-002",
@@ -10807,7 +11688,8 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -10815,14 +11697,16 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-001",
       "name": "Monkey.D.Dragon",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-001",
@@ -10830,7 +11714,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-002",
@@ -10838,14 +11723,16 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-001",
       "name": "Shanks",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-001",
@@ -10853,7 +11740,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-002",
@@ -10861,7 +11749,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -10869,7 +11758,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-001",
@@ -10877,14 +11767,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-001",
       "name": "Silvers Rayleigh",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-001",
@@ -10892,7 +11784,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-002",
@@ -10900,7 +11793,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-003",
@@ -10908,7 +11802,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP13-004",
@@ -10916,14 +11811,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-001",
       "name": "Trafalgar Law",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-001",
@@ -10931,7 +11828,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-002",
@@ -10939,21 +11837,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-001",
@@ -10961,7 +11862,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -10969,7 +11871,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -10977,7 +11880,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST13-001",
@@ -10985,14 +11889,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST21-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "ST30-001",
@@ -11000,7 +11906,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "EB01-001",
@@ -11008,7 +11915,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB03-001",
@@ -11016,7 +11924,8 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "EB04-001",
@@ -11024,14 +11933,16 @@
       "colors": [
        "Red",
        "Yellow"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "PRB01-001",
       "name": "Sanji",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -11040,7 +11951,8 @@
       "name": "Roronoa Zoro",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-002",
@@ -11048,7 +11960,8 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-003",
@@ -11056,14 +11969,16 @@
       "colors": [
        "Red",
        "Green"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-001",
       "name": "Edward.Newgate",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-002",
@@ -11071,14 +11986,16 @@
       "colors": [
        "Red",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-001",
       "name": "Portgas.D.Ace",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-001",
@@ -11086,21 +12003,24 @@
       "colors": [
        "Red",
        "Blue"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST01-001",
       "name": "Monkey.D.Luffy",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "P-011",
       "name": "Uta",
       "colors": [
        "Red"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [
@@ -11292,7 +12212,8 @@
       "name": "Monkey.D.Luffy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-001",
@@ -11300,7 +12221,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP06-042",
@@ -11308,14 +12230,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP07-059",
       "name": "Foxy",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-057",
@@ -11323,7 +12247,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP08-058",
@@ -11331,7 +12256,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "OP09-022",
@@ -11339,7 +12265,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-061",
@@ -11347,7 +12274,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP09-062",
@@ -11355,7 +12283,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP10-003",
@@ -11363,7 +12292,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-040",
@@ -11371,14 +12301,16 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP11-062",
       "name": "Charlotte Katakuri",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-041",
@@ -11386,7 +12318,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP12-061",
@@ -11394,7 +12327,8 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 3
      },
      {
       "id": "OP13-003",
@@ -11402,35 +12336,40 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP14-060",
       "name": "Donquixote Doflamingo",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP15-058",
       "name": "Enel",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 4
      },
      {
       "id": "OP16-060",
       "name": "Sengoku",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP17-058",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-021",
@@ -11438,7 +12377,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "OP18-060",
@@ -11446,7 +12386,8 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 5
      },
      {
       "id": "ST10-002",
@@ -11454,7 +12395,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "ST10-003",
@@ -11462,7 +12404,8 @@
       "colors": [
        "Red",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB01-021",
@@ -11470,7 +12413,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 2
      },
      {
       "id": "EB02-010",
@@ -11478,7 +12422,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 3
      }
     ],
     "extraOnly": [
@@ -11488,7 +12433,8 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-062",
@@ -11496,21 +12442,24 @@
       "colors": [
        "Blue",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP01-091",
       "name": "King",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-071",
       "name": "Magellan",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP02-072",
@@ -11518,14 +12467,16 @@
       "colors": [
        "Purple",
        "Black"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP03-058",
       "name": "Iceburg",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-019",
@@ -11533,7 +12484,8 @@
       "colors": [
        "Green",
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "OP04-058",
@@ -11541,21 +12493,24 @@
       "colors": [
        "Purple",
        "Yellow"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST04-001",
       "name": "Kaido",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      },
      {
       "id": "ST05-001",
       "name": "Shanks",
       "colors": [
        "Purple"
-      ]
+      ],
+      "block": 1
      }
     ],
     "counterProtectsLeader": [

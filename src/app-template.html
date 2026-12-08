@@ -516,6 +516,27 @@ html[data-photo] .blentry,html[data-photo] .newpick{background:var(--frost);-web
 .lsum{font-size:14px;padding:10px 12px;border-radius:12px;background:var(--sunk)}
 .lsum b{font-family:var(--f-display);font-size:22px;margin-right:2px}
 .lprot{font-size:13px;margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed var(--warn)}
+/* Battle Lab: swing planner */
+.labmode{margin:4px 0 12px}
+.spin{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.spin label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.spin .wide{grid-column:1/-1}
+.spsw{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--surface)}
+.spsw .row1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spsw .num{font-family:var(--f-display);font-weight:800;font-size:18px;min-width:22px}
+.spsw input.field,.spsw select.field{width:auto;height:36px;font-size:15px}
+.spsw input.pw{width:96px}
+.spsw .mv{display:flex;gap:2px}
+.spsw .mv button,.spsw .rm{border:1px solid var(--line);background:var(--sunk);border-radius:8px;width:32px;height:32px;font-weight:800}
+.spsw .rm{margin-left:auto}
+.spr{margin-top:8px;font-size:13.5px;line-height:1.45}
+.spr b{font-family:var(--f-display);font-size:16px}
+.spr .hint{color:var(--accent);font-weight:700}
+.spr .warn{color:var(--warn);font-weight:700}
+.sptot{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 64px);font-size:14px;padding:10px 12px;border-radius:12px;background:var(--sunk);margin:12px 0;box-shadow:var(--shadow)}
+.sptot b{font-family:var(--f-display);font-size:20px}
+.spfacts{margin-top:14px}
+.spfacts li{margin:3px 0;font-size:13.5px}
 @media (min-width:900px){
   .seg.lseg{display:none}
   .lcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
@@ -963,12 +984,12 @@ function fmtText(t){
     .replace(/\{([^}]{1,40})\}/g,'<button class="tylink" data-tq="t:$1">{$1}</button>')
     .replace(/(type (?:including|includes) )&quot;([^&]{1,40})&quot;/g,'$1<button class="tylink" data-tq="i:$2">&quot;$2&quot;</button>');
 }
-const STD_PERMIT = new Set(META.stdPermitted), STD_B4 = new Set(META.stdBlock4);
+const STD_PERMIT = new Set(META.stdPermitted), STD_B4 = new Set(META.stdBlock4), STD_MIN = META.stdMinBlock || 2;
 function stdStatus(c){
   if (STD_PERMIT.has(c.i)) return {ok:true, note:"Bandai keeps this card legal in Standard whatever block icon is printed on it."};
   if (STD_B4.has(c.i)) return {ok:true, note:"Bandai counts this card as Block 4, so it's legal in Standard through March 31, 2029."};
-  if (c.b === null || c.b >= 2) return {ok:true};
-  return {ok:false, note:"Rotated out of Standard: Block 1 cards left Standard on April 1, 2026. It's still fine for Extra format and casual play. This is separate from the ban list."};
+  if (c.b === null || c.b >= STD_MIN) return {ok:true};
+  return {ok:false, note:(STD_MIN === 2 ? "Rotated out of Standard: Block 1 cards left Standard on April 1, 2026." : `Rotated out of Standard: its block (below Block ${STD_MIN}) has left Standard.`) + " It's still fine for Extra format and casual play. This is separate from the ban list."};
 }
 function standardOK(c){ return stdStatus(c).ok; }
 
@@ -3228,14 +3249,166 @@ function renderLab(){
       + ["C","E","S"].map(cat => { const cs = ids.filter(c => c.c === cat); return cs.length ? `<div class="dg"><div class="dgh">${CATNAME[cat]}s · ${cs.length}</div><div class="dgrid">${cs.map(c => tile(c, list.ids.get(c.i))).join("")}</div></div>` : ""; }).join("");
     if (!ids.length) grid += `<p class="muted" style="margin-top:14px">This ${list.word} has no cards yet.</p>`;
   }
-  v.innerHTML = `<div class="labhead"><h2 class="dtitle">Battle Lab</h2><span class="beta">BETA</span></div>
+  const modeSeg = `<div class="seg labmode" role="group" aria-label="Tool"><button data-labmode="reader" aria-pressed="${labMode === "reader"}">Card reader</button><button data-labmode="swing" aria-pressed="${labMode === "swing"}">Swing planner</button></div>`;
+  if (labMode === "swing"){ const y = scrollY; v.innerHTML = `<div class="labhead"><h2 class="dtitle">Battle Lab</h2><span class="beta">BETA</span></div>${modeSeg}${spHTML()}`; window.scrollTo({top: y}); return; }
+  v.innerHTML = `<div class="labhead"><h2 class="dtitle">Battle Lab</h2><span class="beta">BETA</span></div>${modeSeg}
     <p class="muted" style="margin:6px 0 12px;font-size:14px">Pick a build or ★ Pool, then tap a card to see what works with it and what can answer it.</p>
     ${srcs.length ? `<select class="field" id="labSrc" aria-label="Build or pool">${[...groups].map(([g, ss]) => `<optgroup label="${esc(g)}">${ss.map(s => `<option value="${s.k}" ${s.k === labSrc ? "selected" : ""}>${esc(s.name)}${s.kind === "build" ? ` (${deckCount(S.decks.find(d => "d:" + d.id === s.k))}/50)` : ""}</option>`).join("")}</optgroup>`).join("")}</select>`
       : `<p class="dempty">Make a build first, then come back to test it here.</p>`}
     <div class="labgrid">${grid}</div>`;
 }
-$("#v-lab").addEventListener("click", e => { const t = e.target.closest("[data-lab]"); if (t) labCardSheet(t.dataset.lab); });
-$("#v-lab").addEventListener("change", e => { if (e.target.id === "labSrc"){ labSrc = e.target.value; renderLab(); } });
+$("#v-lab").addEventListener("click", e => {
+  const m = e.target.closest("[data-labmode]"); if (m){ labMode = m.dataset.labmode; renderLab(); return; }
+  if (labMode === "swing"){ spEvent(e); return; }
+  const t = e.target.closest("[data-lab]"); if (t) labCardSheet(t.dataset.lab); });
+$("#v-lab").addEventListener("input", e => { if (labMode === "swing") spEvent(e); });
+$("#v-lab").addEventListener("change", e => { if (labMode === "swing"){ spEvent(e); return; } if (e.target.id === "labSrc"){ labSrc = e.target.value; renderLab(); } });
+
+/* ================= Battle Lab: swing planner ================= */
+// Facts only, with the defender at 0 active DON!!: a swing connects when attack ≥ target power, so they need
+// attack − power + 1000. No legal card adds more than +2000 per card from hand at 0 DON, so the fewest cards that
+// stop it is ⌈need ÷ 2000⌉, and the most (all 1K counters) is need ÷ 1000. Their hand size is carried forward as a
+// range: a stopped swing removes between those two counts, a swing they take adds their Life card.
+// Legality is read live from the card data (ban list + blocks), so a ban or rotation updates this automatically.
+// Hand-reviewed effects of 0-cost Events come from data/zero-cost-events.json.
+let labMode = "reader", ZD = null, ZDstate = "";
+const SPKEY = "bb.swing.v1";
+const spNew = () => ({a: 6000, tgt: "L", cp: 5000, act: "stop", kw: ""});
+let SP = (() => { try { const v = JSON.parse(localStorage.getItem(SPKEY)); if (v && Array.isArray(v.sw)) return v; } catch(e){} 
+  return {hand: 6, life: 4, leader: "", tp: 5000, sw: [{...spNew(), a: 5000}, spNew(), {...spNew(), a: 8000}]}; })();
+const spSave = () => { try { localStorage.setItem(SPKEY, JSON.stringify(SP)); } catch(e){} };
+function zdLoad(){
+  if (ZD || ZDstate) return;
+  ZDstate = "loading";
+  fetch("data/zero-cost-events.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => { ZD = j; ZDstate = "ok"; if (curTab === "lab" && labMode === "swing") renderLab(); })
+    .catch(() => { ZDstate = "fail"; });
+}
+// Can leader L's deck include card c? Colors, legality and deck rules printed on the Leader.
+function spDeckOK(L, c){
+  if (!labLegal(c) || !sharesColor(c, L)) return false;
+  const ru = (L.ru || []).join(" ");
+  const only = ru.match(/you can only include \{([^}]+)\} type cards/); if (only && !c.t.includes(only[1])) return false;
+  const ev = ru.match(/cannot include Events with a cost of (\d+) or more/); if (ev && c.c === "E" && (c.k ?? 0) >= +ev[1]) return false;
+  const any = ru.match(/cannot include cards with a cost of (\d+) or more/); if (any && (c.k ?? 0) >= +any[1]) return false;
+  return true;
+}
+const spMatch = (L, cond) => cond === "any" ? true : cond === "none" || !cond ? false : cond.name ? L.n === cond.name : cond.typeInc ? L.t.some(t => t.includes(cond.typeInc)) : false;
+function spFacts(L){
+  if (!ZD) return ZDstate === "fail" ? `<p class="muted">Couldn't load the 0-cost Event list (offline?).</p>` : `<p class="muted">Loading 0-cost Events…</p>`;
+  const prot = [], chars = [];
+  for (const z of ZD.cards){
+    const c = BY.get(z.id), ce = z.effects.find(e => e.timing === "Counter");
+    if (!c || !ce || !L || !spDeckOK(L, c)) continue;
+    const line = `<b>${c.i}</b> ${esc(c.n)}: +${ce.amount}${ce.cost.trashFromHand ? " (trash 1 card: 2 cards from hand)" : ""}${ce.drawIf ? " (draws 1 if they have 6 or less DON!! on field)" : ""}`;
+    if (spMatch(L, ce.target.leader)) prot.push(line);
+    else if (ce.target.characters !== "none") chars.push(line + ` · <span class="muted">${esc(ce.lock ? ce.lock.text : "Characters only")}</span>`);
+  }
+  const notes = (ZD.leaderNotes || []).filter(n => n.id === L.i).map(n => `<li>${esc(n.note)}</li>`).join("");
+  return `<div class="lgh2">What ${esc(L.n)} can stop a swing with at 0 DON!!</div>
+    <ul class="spfacts">
+      <li>Character counters in hand: +1000 or +2000 each, 1 card each.</li>
+      ${prot.length ? `<li>0-cost Events that protect this Leader:<ul>${prot.map(x => `<li>${x}</li>`).join("")}</ul></li>` : `<li>No 0-cost Event can protect this Leader.</li>`}
+      ${chars.length ? `<li>Only on a Character:<ul>${chars.map(x => `<li>${x}</li>`).join("")}</ul></li>` : ""}
+      ${notes}
+    </ul>`;
+}
+function spCalc(){
+  let lo = SP.hand, hi = SP.hand, life = SP.life, spLo = 0, spHi = 0, lethal = false;
+  const rows = SP.sw.map(s => {
+    const T = s.tgt === "L" ? SP.tp : s.cp, N = Math.max(0, s.a - T + 1000), mn = Math.ceil(N / 2000), mx = N / 1000;
+    const r = {T, N, mn, mx, before: [lo, hi], act: s.act, msgs: []};
+    if (s.a < T){ r.act = "miss"; r.msgs.push(`<span class="muted">Below their ${T} power: it can't connect, nothing to stop.</span>`); }
+    else if (s.act === "stop" && mn > hi){ r.act = "take"; r.msgs.push(`<span class="warn">Can't be stopped: it needs at least ${mn} cards and they hold at most ${hi}.</span>`); }
+    if (r.act === "stop"){
+      const lo2 = Math.max(lo, mn);
+      spLo += mn; spHi += Math.min(mx, hi);
+      r.spent = [mn, Math.min(mx, hi)];
+      if (mn > lo) r.msgs.push(`<span class="warn">Only stoppable if they hold ${mn}+ cards.</span>`);
+      lo = Math.max(lo2 - mx, 0); hi = hi - mn;
+    } else if (r.act === "take" && s.tgt === "L"){
+      if (life === 0){ lethal = true; r.msgs.push(`<span class="warn">They're at 0 Life: this hit wins the game.</span>`); }
+      const dmg = s.kw === "double" ? 2 : 1, gain = s.kw === "banish" ? 0 : Math.min(dmg, life);
+      life = Math.max(0, life - dmg); lo += gain; hi += gain; r.gain = gain;
+    } else if (r.act === "take"){ r.msgs.push(`Their ${T}-power Character is K.O.'d in battle. No card to their hand.`); }
+    else if (r.act === "block"){ r.msgs.push(`A Blocker takes it: no cards from hand.`); }
+    if (r.act === "stop" && mn >= 1){ const best = T + 2000 * (mn - 1); if (best < s.a) r.msgs.push(`<span class="hint">${best} power still needs ${mn}+ cards.</span>`); }
+    r.after = [lo, hi]; r.life = life;
+    return r;
+  });
+  return {rows, spLo, spHi, lo, hi, life, lethal};
+}
+const rng = ([a, b]) => a === b ? `${a}` : `${a}–${b}`;
+function spResultHTML(s, r){
+  const head = r.act === "miss" ? "" : `Needs <b>${r.N}</b> counter → stops with <b>${r.mn === r.mx ? r.mn : r.mn + "–" + r.mx}</b> card${r.mx === 1 ? "" : "s"} <span class="muted">(${r.mn} if all 2K, ${r.mx} if all 1K)</span>`;
+  const after = r.act === "stop" ? `Cards out: <b>${rng(r.spent)}</b> · their hand after: <b>${rng(r.after)}</b>`
+    : r.act === "take" && s.tgt === "L" ? `They take it: +${r.gain} card${r.gain === 1 ? "" : "s"} to hand (Life → ${r.life}) · hand after: <b>${rng(r.after)}</b>`
+    : `Hand after: <b>${rng(r.after)}</b>`;
+  return [head, ...r.msgs, after].filter(Boolean).join("<br>");
+}
+function spTotHTML(R){
+  return `Cards out of their hand: <b>${R.spLo === R.spHi ? R.spLo : R.spLo + "–" + R.spHi}</b> · Life taken: <b>${SP.life - R.life}</b>${R.lethal ? ` · <span class="warn">lethal</span>` : ""}<br>
+    Their hand at the end: <b>${rng([R.lo, R.hi])}</b> <span class="muted">(started at ${SP.hand}; Triggers not counted)</span>`;
+}
+function spRefresh(){
+  const v = $("#v-lab"), R = spCalc();
+  R.rows.forEach((r, i) => { const el = v.querySelector(`[data-spr="${i}"]`); if (el) el.innerHTML = spResultHTML(SP.sw[i], r); });
+  const t = v.querySelector(".sptot"); if (t) t.innerHTML = spTotHTML(R);
+  spSave();
+}
+function spHTML(){
+  zdLoad();
+  const L = SP.leader && BY.get(SP.leader);
+  const leaders = CARDS.filter(c => c.c === "L" && labLegal(c));
+  const byCol = COLORS.map(co => [co, leaders.filter(c => c.co[0] === co)]);
+  const R = spCalc();
+  const sw = SP.sw.map((s, i) => `<div class="spsw" data-sw="${i}">
+    <div class="row1"><span class="num">${i + 1}</span>
+      <span class="mv"><button data-sp="up" aria-label="Move up" ${i ? "" : "disabled"}>↑</button><button data-sp="down" aria-label="Move down" ${i < SP.sw.length - 1 ? "" : "disabled"}>↓</button></span>
+      <input class="field pw" type="number" inputmode="numeric" step="1000" min="0" value="${s.a}" data-spf="a" aria-label="Attack power">
+      <select class="field" data-spf="tgt" aria-label="Target"><option value="L" ${s.tgt === "L" ? "selected" : ""}>→ Leader</option><option value="C" ${s.tgt === "C" ? "selected" : ""}>→ Character</option></select>
+      ${s.tgt === "C" ? `<input class="field pw" type="number" inputmode="numeric" step="1000" min="0" value="${s.cp}" data-spf="cp" aria-label="Character power">` : ""}
+      <select class="field" data-spf="kw" aria-label="Keyword"><option value="">No keyword</option><option value="double" ${s.kw === "double" ? "selected" : ""}>Double Attack</option><option value="banish" ${s.kw === "banish" ? "selected" : ""}>Banish</option></select>
+      <button class="rm" data-sp="rm" aria-label="Remove swing">×</button></div>
+    <div class="seg" role="group" aria-label="What they do" style="margin-top:8px">${[["stop","Stop it"],["take","Take it"],["block","Blocked"]].map(([k, t]) => `<button data-spact="${k}" aria-pressed="${s.act === k}">${t}</button>`).join("")}</div>
+    <div class="spr" data-spr="${i}">${spResultHTML(s, R.rows[i])}</div></div>`).join("");
+  return `<p class="muted" style="margin:0 0 12px;font-size:14px">Type your swings and see how many cards each one takes out of their hand. Assumes they have no DON!! up. Facts only: the range runs from an all-2K hand to an all-1K hand.</p>
+    <div class="spin">
+      <label class="wide">Their Leader<select class="field" data-spg="leader"><option value="">Any Leader</option>${byCol.map(([co, ls]) => ls.length ? `<optgroup label="${co}">${ls.map(c => `<option value="${c.i}" ${SP.leader === c.i ? "selected" : ""}>${esc(c.n)} · ${c.co.join("/")} · ${c.i}</option>`).join("")}</optgroup>` : "").join("")}</select></label>
+      <label>Leader power<input class="field" type="number" inputmode="numeric" step="1000" min="0" value="${SP.tp}" data-spg="tp"></label>
+      <label>Cards in their hand<input class="field" type="number" inputmode="numeric" min="0" max="30" value="${SP.hand}" data-spg="hand"></label>
+      <label>Their Life<input class="field" type="number" inputmode="numeric" min="0" max="10" value="${SP.life}" data-spg="life"></label>
+    </div>
+    ${sw}
+    <button class="btn sm" data-sp="add">+ Add swing</button>
+    <div class="sptot">${spTotHTML(R)}</div>
+    ${L ? spFacts(L) : `<p class="muted">Pick their Leader to see exactly which 0-cost Counter Events they can use.</p>`}`;
+}
+function spEvent(e){
+  const t = e.target, box = t.closest("[data-sw]"), i = box ? +box.dataset.sw : -1;
+  if (e.type === "click"){
+    const b = t.closest("button"); if (!b) return false;
+    if (b.dataset.sp === "add"){ SP.sw.push(spNew()); }
+    else if (b.dataset.sp === "rm"){ SP.sw.splice(i, 1); }
+    else if (b.dataset.sp === "up" && i > 0){ [SP.sw[i-1], SP.sw[i]] = [SP.sw[i], SP.sw[i-1]]; }
+    else if (b.dataset.sp === "down" && i < SP.sw.length - 1){ [SP.sw[i+1], SP.sw[i]] = [SP.sw[i], SP.sw[i+1]]; }
+    else if (b.dataset.spact){ SP.sw[i].act = b.dataset.spact; }
+    else return false;
+    spSave(); renderLab(); return true;
+  }
+  const num = x => Math.max(0, Math.round(+x || 0));
+  if (t.dataset.spf){
+    const k = t.dataset.spf; SP.sw[i][k] = k === "a" || k === "cp" ? num(t.value) : t.value;
+    if (e.type === "change" && (k === "tgt" || k === "kw")){ spSave(); renderLab(); } else spRefresh();
+    return true;
+  }
+  if (t.dataset.spg){
+    const k = t.dataset.spg;
+    if (k === "leader"){ if (e.type !== "change") return true; SP.leader = t.value; const L = BY.get(t.value); if (L && L.p) SP.tp = L.p; spSave(); renderLab(); return true; }
+    SP[k] = num(t.value); spRefresh(); return true;
+  }
+  return false;
+}
 
 /* ================= routing ================= */
 const TABS = ["home","cards","build","decks","lists","lab"];
