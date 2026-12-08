@@ -634,6 +634,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .field{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;width:100%;font-size:16px}
 textarea.field{height:180px;padding:10px;font-family:var(--f-mono);font-size:13px;resize:vertical}
 .out{font-family:var(--f-mono);font-size:12.5px;white-space:pre;background:var(--sunk);border-radius:10px;padding:10px;max-height:240px;overflow:auto}
+.pairpop{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:61;background:var(--surface);color:var(--ink);border:2px solid var(--bad);padding:10px 12px 10px 14px;border-radius:12px;box-shadow:var(--shadow);width:min(420px,calc(100% - 32px));display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.pairpop b{display:block;color:var(--bad)}.pairpop .btn{margin-left:auto;flex:none}
+.pairnote{margin-top:10px;border:1px solid var(--bad);border-radius:12px;padding:8px 12px;font-size:13.5px;background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.pairnote b{color:var(--bad)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:60;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
 .addto{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .addto > summary{padding:11px 12px;font-weight:700}
@@ -679,6 +683,7 @@ textarea.field{height:180px;padding:10px;font-family:var(--f-mono);font-size:13p
 .cov .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 8px 54px;font-family:var(--f-mono);font-size:10px;line-height:1.35;text-align:center;color:rgba(242,242,239,.62)}
 .btile .badges{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:5px;align-items:center;pointer-events:none}
 .btile .done{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:#1A1A1A;background:rgba(242,242,239,.92);border-radius:4px;padding:1px 5px}
+.btile .pairb{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;color:#fff;background:var(--bad);border-radius:4px;padding:1px 5px}
 .btile .fav{margin-left:auto;color:#E8BC2E;font-size:21px;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .btile .bt-foot{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(rgba(8,8,9,0),rgba(8,8,9,.92) 45%);display:flex;flex-direction:column;gap:6px;pointer-events:none}
 .btile .bt-nm{font-weight:700;font-size:16px;line-height:1.15;padding-right:30px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#F2F2EF}
@@ -885,7 +890,8 @@ function writeState(){
     const raw = JSON.stringify(S); localStorage.setItem(KEY, raw); lastRaw = raw; snapshot(false); return true;
   } catch(e){ return false; }
 }
-function save(){ clearTimeout(saveT); saveT = setTimeout(()=>{ writeState(); if (typeof cloudDirty === "function") cloudDirty(); }, 250); }
+let pairReady = false;
+function save(){ if (pairReady) pairWatch(); clearTimeout(saveT); saveT = setTimeout(()=>{ writeState(); if (typeof cloudDirty === "function") cloudDirty(); }, 250); }
 // Another tab saved: take its changes right away.
 addEventListener("storage", e => {
   if (e.key !== KEY || !e.newValue || e.newValue === lastRaw) return;
@@ -2006,6 +2012,30 @@ function deckRows(d){
   return Object.entries(d.cards).map(([id,v]) => ({c:BY.get(id), q:v.q, art:v.art||""})).filter(r=>r.c)
     .sort((a,b)=>"CES".indexOf(a.c.c)-"CES".indexOf(b.c.c) || (a.c.k??0)-(b.c.k??0) || a.c._order-b.c._order);
 }
+// Banned pairs (Bandai): each card is fine alone, but both can't be in one deck. The leader counts.
+function pairBans(d){
+  const ids = new Set([...Object.keys(d.cards || {}), d.leader]);
+  return META.pairs.filter(([a,b]) => ids.has(a) && ids.has(b) && BY.get(a) && BY.get(b));
+}
+const pairName = ([a,b]) => `${BY.get(a).n} (${a}) + ${BY.get(b).n} (${b})`;
+// Pop up once, the moment a deck gains a banned pair. Decks are seeded quietly the first time they're seen.
+const pairSeen = new Map();
+function pairWatch(){
+  for (const d of S.decks || []){
+    const now = pairBans(d).map(p => p.join("+")), had = pairSeen.get(d.id);
+    pairSeen.set(d.id, new Set(now));
+    if (!had) continue;
+    const fresh = pairBans(d).filter(p => !had.has(p.join("+")));
+    if (fresh.length) pairPop(d, fresh[0]);
+  }
+}
+function pairPop(d, p){
+  document.querySelector(".pairpop")?.remove();
+  const el = document.createElement("div"); el.className = "pairpop"; el.setAttribute("role", "alert");
+  el.innerHTML = `<span><b>⚠ Check pair bannings</b>${esc(BY.get(p[0]).n)} and ${esc(BY.get(p[1]).n)} can't be in the same deck (${esc(d.name)}).</span><button class="btn sm" type="button">OK</button>`;
+  el.querySelector("button").onclick = () => el.remove();
+  document.body.appendChild(el); setTimeout(() => el.remove(), 7000);
+}
 function issuesFor(d){
   const out = [], L = d.leader && BY.get(d.leader), rows = deckRows(d), n = deckCount(d);
   if (!L) out.push(["bad","No leader yet. Pick one from Cards → Leaders."]);
@@ -2017,8 +2047,7 @@ function issuesFor(d){
     if (r.c.c === "L") out.push(["bad", `${r.c.n} is a leader card in the main deck.`]);
   }
   if (L?.ban) out.push(["bad", `Your leader ${L.n} is banned.`]);
-  const ids = new Set([...rows.map(r=>r.c.i), d.leader]);
-  for (const [a,b] of META.pairs) if (ids.has(a) && ids.has(b)) out.push(["bad", `${BY.get(a).n} (${a}) and ${BY.get(b).n} (${b}) can't be in the same deck.`]);
+  for (const [a,b] of pairBans(d)) out.push(["bad", `Banned pair: ${BY.get(a).n} (${a}) and ${BY.get(b).n} (${b}) can't be in the same deck.`]);
   const old = rows.filter(r=>!standardOK(r.c));
   if (old.length) out.push(["info", `${old.length} card${old.length>1?"s have":" has"} rotated out of Standard (Block 1, not on Bandai's exception list): ${old.slice(0,4).map(r=>r.c.i).join(", ")}${old.length>4?"…":""}. Fine for Extra format.`]);
   if (L?.ru){
@@ -2412,6 +2441,7 @@ function buildBodyHTML(tab){
       <button class="btn sm dark doneR" data-act="toDecks">Done</button>
     </div>
     ${confirmDel?`<div class="confirm" style="margin-top:8px">Move “${esc(d.name)}” to the Junkyard? You can bring it back for ${JUNK_DAYS} days. <button class="btn sm danger" data-act="delYes">Move to Junkyard</button><button class="btn sm" data-act="delNo">Keep</button></div>`:""}
+    ${(() => { const pb = pairBans(d); return pb.length ? `<div class="pairnote" role="note"><b>⚠ Pair ban in this deck:</b> ${pb.map(p => esc(pairName(p))).join("; ")}. These can't be played together.</div>` : ""; })()}
     ${(() => { const bad = iss.filter(i => i[0]==="bad" || i[0]==="warn"); const ok = !bad.length;
       return `<details class="legal ${ok ? "ok" : "bad"}"><summary>${ok ? "✓ Legal deck" : `✕ Not legal yet · ${bad.length} to fix`}<span class="muted"> · ${n}/50</span></summary>
         <div class="issues">${iss.map(([k,m])=>`<div class="issue ${k}"><i></i><span>${esc(m)}</span></div>`).join("")}</div></details>`; })()}
@@ -2534,10 +2564,11 @@ function coverHTML(d, idOverride){
 const shortDate = t => new Date(t).toLocaleDateString([], {month:"short", day:"numeric"}).toLowerCase();
 function tileHTMLb(d){
   const n = deckCount(d), done = n === 50;
-  const label = `${d.name}, ${n} of 50 cards${done ? ", completed" : ""}${d.star ? ", favorite" : ""}`;
+  const pb = pairBans(d).length;
+  const label = `${d.name}, ${n} of 50 cards${done ? ", completed" : ""}${pb ? ", has a banned pair" : ""}${d.star ? ", favorite" : ""}`;
   return `<div class="btile${d.id===S.cur ? " cur" : ""}">
     <button class="open" data-deck="${d.id}" aria-label="${esc(label)}">${coverHTML(d)}</button>
-    <span class="badges">${done ? `<span class="done">COMPLETED</span>` : ""}${d.star ? `<span class="fav" aria-hidden="true">★</span>` : ""}</span>
+    <span class="badges">${done ? `<span class="done">COMPLETED</span>` : ""}${pb ? `<span class="pairb" title="This deck has a banned pair">PAIR BAN</span>` : ""}${d.star ? `<span class="fav" aria-hidden="true">★</span>` : ""}</span>
     <span class="bt-foot"><span class="bt-nm">${esc(d.name)}</span><span class="pbar"><i style="width:${Math.min(100, n*2)}%"></i></span><span class="bt-meta">${n}/50 · ${shortDate(usedAt(d))}</span></span>
     <button class="edit" data-bedit="${d.id}" aria-label="Edit ${esc(d.name)}: rename or change cover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
   </div>`;
@@ -3786,6 +3817,7 @@ function placeHeader(){
 placeHeader(); addEventListener("resize", placeHeader);
 if ("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 function renderAll(){ compatCache.clear(); renderQuick(); renderResults(); renderDeckViews(); renderDecks(); renderLists(); updateChip(); if (!$("#v-home").hidden) renderHomePage(); }
+pairReady = true; pairWatch();
 renderAll();
 { const h = location.hash.slice(1); if (h.startsWith("share=")){ show("home"); openShared(h.slice(6)); } else show(h || "home"); }
 })();
