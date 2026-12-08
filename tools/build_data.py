@@ -14,11 +14,12 @@ records = []
 for f in sorted(glob.glob(os.path.join(SRC, "data", "*.json"))):
     records += json.load(open(f))
 
-# Official ban list effective Oct 12, 2026 (en.onepiece-cardgame.com/news/restriction.html)
+# Official ban list effective Nov 27, 2026 (en.onepiece-cardgame.com/news/restriction.html)
 BANNED = ["OP06-047", "OP03-040", "OP06-086", "ST10-001", "OP06-116", "OP14-020"]
-BANNED_PAIRS = [["OP07-115", "EB04-058"], ["OP11-040", "OP11-067"], ["OP11-040", "OP08-069"]]
+BANNED_PAIRS = [["OP07-115", "EB04-058"], ["OP11-040", "OP11-067"], ["OP11-040", "OP08-069"],
+                ["EB05-001", "OP13-001"], ["EB05-001", "OP01-002"]]   # last two: Nov 27, 2026
 # Bandai block-icon exceptions (en.onepiece-cardgame.com/news/blockicon-card.html)
-STD_PERMITTED = ["EB01-006","EB02-061","EB03-061","EB04-044","EB05-014","OP01-016","OP01-120","OP02-013","OP03-122","OP04-083","OP05-069","OP05-074","OP05-119","OP06-118","OP06-119","OP07-051","OP08-118","OP09-004","OP09-051","OP09-093","OP09-118","OP09-119","OP10-119","OP11-118","OP12-118","OP13-118","OP13-119","OP13-120","OP14-119","OP15-118","OP16-063","OP16-065","OP16-073","OP17-005","OP17-022","OP17-062","OP17-112","OP17-118","EB04-061"]
+STD_PERMITTED = ["EB01-006","EB02-061","EB03-061","EB04-044","EB05-014","OP01-016","OP01-120","OP02-013","OP03-122","OP04-083","OP05-069","OP05-074","OP05-119","OP06-118","OP06-119","OP07-051","OP08-118","OP09-004","OP09-051","OP09-093","OP09-118","OP09-119","OP10-119","OP11-118","OP12-118","OP13-118","OP13-119","OP13-120","OP14-119","OP15-118","OP16-063","OP16-065","OP16-073","OP17-005","OP17-022","OP17-062","OP17-112","OP17-118","EB04-061","OP18-031","OP18-065"]
 STD_BLOCK4 = ["OP01-039","OP01-055","OP02-005","OP02-068","OP03-008","OP03-044","OP03-048","OP03-072","OP03-097","OP04-016","OP04-077","OP04-096","ST01-011","ST02-007","ST06-008"]
 
 def pack_label(pid):
